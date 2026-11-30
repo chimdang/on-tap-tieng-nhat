@@ -8,6 +8,7 @@
   const SETS = {
     gap: { ten: 'Từ cần học gấp', note: 'Lọc từ phần trùng giữa từ vựng trên web và 4 đề của trường. Học lần lượt từ trái sang phải.', groups: window.HOC_GAP || [] },
     kanji: { ten: 'Từ viết bằng kanji', note: '★ là từ có trong 3 hoặc 4 đề của trường. Đọc cả từ, vì đề hay hỏi cách đọc của từ.', groups: window.TU_KANJI || [] },
+    freq: { ten: 'Từ hay ra trong đề', note: 'Xếp theo số đề (trong 4 đề của trường, gồm cả bài nghe) có từ đó. Máy đếm tự động nên thứ tự chỉ gần đúng.', groups: window.TAN_SUAT || [] },
   };
   const KEY = 'jp-gap';
 
@@ -182,6 +183,7 @@
   JP.gapView = {
     count: SETS.gap.all.length,
     kanjiCount: SETS.kanji.all.length,
+    freqCount: SETS.freq.all.length,
     open(name) { ui.set = SETS[name] ? name : 'gap'; save(); JP.go('gap'); },
     show() { render(); window.scrollTo(0, 0); },
     hide() { stop(); },

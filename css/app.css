@@ -617,3 +617,16 @@ button.drill-chip { cursor: pointer; }
 
 /* tắt furigana ở trang bộ từ */
 .no-furi rt, .no-furi rp { display: none; }
+
+.tips-ul { margin: 6px 0 10px; padding-left: 1.25rem; }
+.tips-ul li { margin: 4px 0; }
+.tips-wrap { overflow-x: auto; }
+.tips-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+.tips-table th, .tips-table td { padding: 8px 10px; border-bottom: 1px solid var(--grid-strong); text-align: left; vertical-align: top; }
+.tips-table th { color: var(--ink-2); font-size: .875rem; font-weight: 600; }
+.tips-m { margin: 18px 0; }
+.tips-m h4 { font-size: 1rem; font-weight: 700; }
+.tips-m h4 small { color: var(--ink-2); font-weight: 400; }
+.tips-k { margin-top: 8px; color: var(--ink-2); font-size: .875rem; font-weight: 600; }
+.tips-d summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.tips-go { margin-top: 28px; }

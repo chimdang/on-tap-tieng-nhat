@@ -67,6 +67,8 @@
       '<dl class="today-sum"><div><dt>Từ vựng</dt><dd><b>' + tot.vd + '</b> trên ' + tot.v + '</dd></div>' +
       '<div><dt>Kanji</dt><dd><b>' + tot.kd + '</b> trên ' + tot.k + '</dd></div>' +
       '<div><dt>Mẫu ngữ pháp</dt><dd><b>' + tot.gd + '</b> trên ' + tot.g + '</dd></div></dl></div>' +
+      '<div class="gap-entry"><div><h2>Mẹo và dạng đề</h2><p>Từng phần thi hỏi gì, bẫy ở đâu, ngữ pháp nào lặp lại.</p></div><button class="btn btn-solid" id="go-tips">Đọc</button></div>' +
+      (JP.gapView && JP.gapView.freqCount ? '<div class="gap-entry"><div><h2>Từ hay ra trong đề</h2><p>' + JP.gapView.freqCount + ' từ xếp theo số đề có từ đó: 4, 3, 2, 1 đề.</p></div><button class="btn btn-solid" id="go-freq">Học ngay</button></div>' : '') +
       (JP.gapView && JP.gapView.count ? '<div class="gap-entry"><div><h2>Từ cần học gấp</h2><p>' + JP.gapView.count + ' từ hay gặp trong đề của trường: lật thẻ và ôn nhanh.</p></div><button class="btn btn-solid" id="go-gap">Học ngay</button></div>' : '') +
       (JP.gapView && JP.gapView.kanjiCount ? '<div class="gap-entry"><div><h2>Từ viết bằng kanji</h2><p>' + JP.gapView.kanjiCount + ' từ theo chủ đề, kèm nhóm chữ dễ nhầm.</p></div><button class="btn btn-solid" id="go-kanji-words">Học ngay</button></div>' : '') +
       '<div class="gap-entry"><div><h2>Điền nghĩa từ vựng</h2><p>Hiện từ tiếng Nhật, bạn tự gõ nghĩa. Chọn theo chương hoặc từ cần học gấp.</p></div><button class="btn btn-solid" id="go-type">Làm bài</button></div>' +
@@ -103,7 +105,9 @@
       JP.go(a.dataset.open);
       return;
     }
-    if (ev.target.id === 'go-type') JP.go('type');
+    if (ev.target.id === 'go-tips') JP.go('tips');
+    else if (ev.target.id === 'go-freq') JP.gapView.open('freq');
+    else if (ev.target.id === 'go-type') JP.go('type');
     else if (ev.target.id === 'go-gap') JP.gapView.open('gap');
     else if (ev.target.id === 'go-kanji-words') JP.gapView.open('kanji');
     else if (ev.target.id === 'go-review') startReview(false);
