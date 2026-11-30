@@ -108,7 +108,7 @@
       JP.exampleList(JP.examples(e.w, e.ch).map((x) => x.html));
   };
 
-  const ui = Object.assign({ mode: 'flash', dir: 'jv', qmode: 'mix', favOnly: false }, JP.load('jp-ui-vocab', {}));
+  const ui = Object.assign({ mode: 'flash', dir: 'jv', qmode: 'mix', favOnly: false, size: 0 }, JP.load('jp-ui-vocab', {}));   // size 0 = tất cả
   const save = () => JP.store('jp-ui-vocab', ui);
 
   const host = $('v-vocab');
@@ -128,7 +128,11 @@
       '<div class="group tool-row"><span class="group-label">Mặt trước</span>' +
       '<label class="pick"><input type="radio" name="vdir" value="jv"><span>Tiếng Nhật</span></label>' +
       '<label class="pick"><input type="radio" name="vdir" value="vj"><span>Tiếng Việt</span></label>' +
-      JP.furiPick() + JP.autoPick() + '<label class="pick"><input type="checkbox" id="vfav"><span>Chỉ thẻ đã gắn tim</span></label></div><div id="vflash"></div>';
+      JP.furiPick() + JP.autoPick() + '<label class="pick"><input type="checkbox" id="vfav"><span>Chỉ thẻ đã gắn tim</span></label></div>' +
+      '<div class="group tool-row"><span class="group-label">Mỗi lượt</span>' +
+      [[0, 'Tất cả từ đã chọn'], [20, '20 thẻ']].map(([v, l]) => '<label class="pick"><input type="radio" name="vsize" value="' + v + '"' + (ui.size === v ? ' checked' : '') + '><span>' + l + '</span></label>').join('') +
+      '</div><div id="vflash"></div>';
+    document.querySelectorAll('input[name=vsize]').forEach((x) => x.addEventListener('change', () => { ui.size = +x.value; save(); flash.start(); }));
     document.querySelector('input[name=vdir][value=' + ui.dir + ']').checked = true;
     $('vfav').checked = ui.favOnly;
     document.querySelectorAll('input[name=vdir]').forEach((x) => x.addEventListener('change', () => { ui.dir = x.value; save(); flash.start(); }));
@@ -136,7 +140,8 @@
     flash = JP.flash($('vflash'), {
       items: () => {
         const list = items().filter((e) => !ui.favOnly || JP.isFav(e.id));
-        return JP.order(list, 10).slice(0, 20);
+        // thứ tự: từ đến hạn ôn, rồi từ chưa học, rồi từ đã học. Thoát giữa chừng thì lần sau gặp từ còn lại trước.
+        return ui.size ? JP.order(list, 10).slice(0, ui.size) : JP.order(list);
       },
       render: (e, flipped) => JP.vocabCard(e, flipped, ui.dir),
       speak: (e, flipped) => (ui.dir === 'vj') === flipped ? firstReading(e) : '',   // đọc khi mặt tiếng Nhật hiện ra
