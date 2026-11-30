@@ -170,7 +170,9 @@
     return d ? ' <button class="btn btn-sm btn-solid plan-drill" data-act="drill" data-mode="' + d.mode + '" data-chars="' + esc(d.chars.join('')) + '">' + esc(d.label) + '</button>' : '';
   }
 
+  const MO = { gap: 'Mở từ học gấp', kanjiwords: 'Mở từ viết bằng kanji', type: 'Mở điền nghĩa' };
   function taskLink(t) {
+    if (MO[t.mo]) return '<button class="btn btn-sm btn-solid plan-drill" data-act="mo" data-mo="' + t.mo + '">' + MO[t.mo] + '</button>';
     const ch = +t.chuong;
     const view = { vocab: 'vocab', kanji: 'kanji', grammar: 'grammar' }[t.loai];
     if (t.loai === 'review') return '<a href="#review" data-act="review">Mở ôn hôm nay</a>';
@@ -275,6 +277,10 @@
     }
     else if (a.dataset.act === 'clear-plan') { plan = null; JP.store(PLAN, null); JP.store(PLAN_OFF, true); paint(); }
     else if (a.dataset.act === 'drill') { ev.preventDefault(); JP.drill && JP.drill.open(Array.from(a.dataset.chars), a.dataset.mode); }
+    else if (a.dataset.act === 'mo') {
+      ev.preventDefault();
+      if (a.dataset.mo === 'type') JP.go('type'); else JP.gapView && JP.gapView.open(a.dataset.mo === 'gap' ? 'gap' : 'kanji');
+    }
     else if (a.dataset.act === 'review') { ev.preventDefault(); JP.startReview && JP.startReview(false); }
   }
 
