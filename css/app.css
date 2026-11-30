@@ -630,3 +630,34 @@ button.drill-chip { cursor: pointer; }
 .tips-k { margin-top: 8px; color: var(--ink-2); font-size: .875rem; font-weight: 600; }
 .tips-d summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .tips-go { margin-top: 28px; }
+
+.home-count { font-size: 1.125rem; }
+.home-count b { font-size: 1.5rem; font-weight: 800; }
+.home-h { margin: 22px 0 10px; font-size: 1.25rem; font-weight: 800; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tool { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; text-align: left; font: inherit; color: var(--ink); background: transparent; border: 2px solid var(--grid-strong); border-radius: 14px; cursor: pointer; }
+.tool:hover { border-color: var(--ink-2); }
+.tool b { font-size: 1.0625rem; font-weight: 800; }
+.tool span { color: var(--ink-2); font-size: .875rem; }
+.plan-next { margin-top: 12px; }
+.plan-next summary, .chapters summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.chapters { margin-top: 24px; }
+.chapters > summary { font-size: 1.25rem; font-weight: 800; }
+.ch-sum { display: grid; gap: 6px; margin: 8px 0 16px; }
+.ch-sum div { display: flex; justify-content: space-between; gap: 24px; }
+.ch-sum dt { color: var(--ink-2); }
+.ch-sum dd { margin: 0; }
+.ms-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.ms-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--grid-strong); }
+.ms-head { font-size: 1.25rem; font-weight: 600; }
+.ms-n { color: var(--ink-2); font-size: .875rem; align-self: center; }
+.ms-sub { grid-column: 1 / -1; color: var(--ink-2); font-size: .9375rem; }
+/* khung việc hôm nay: gọn, mỗi việc 2-3 dòng */
+#plan-today .plan-day { margin-top: 0; }
+#plan-today .plan-task { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 8px 0; }
+#plan-today .plan-task label { flex: 1 1 100%; display: block; font-size: .9375rem; line-height: 1.5; }
+#plan-today .plan-task label > * { margin-right: 6px; }
+#plan-today .plan-kind, #plan-today .plan-meta { display: none; }
+#plan-today .plan-drill { margin-left: 22px; width: auto; flex: 0 0 auto; }
+#plan-today .plan-task a { margin-left: 22px; }
+#plan-today .plan-task.is-done .plan-drill, #plan-today .plan-task.is-done a { display: none; }

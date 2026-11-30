@@ -31,6 +31,7 @@
   let busy = false;
   let message = '';
   let host = null;
+  let todayHost = null;
 
   const getKey = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
   const setKey = (k) => { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) { /* bị chặn thì bỏ qua */ } };
@@ -170,7 +171,7 @@
     return d ? ' <button class="btn btn-sm btn-solid plan-drill" data-act="drill" data-mode="' + d.mode + '" data-chars="' + esc(d.chars.join('')) + '">' + esc(d.label) + '</button>' : '';
   }
 
-  const MO = { gap: 'Mở từ học gấp', kanjiwords: 'Mở từ viết bằng kanji', type: 'Mở điền nghĩa', freq: 'Mở từ hay ra', tips: 'Mở mẹo và dạng đề' };
+  const MO = { gap: 'Mở từ học gấp', kanjiwords: 'Mở từ viết bằng kanji', type: 'Mở điền nghĩa', freq: 'Mở từ hay ra', tips: 'Mở mẹo và dạng đề', mistakes: 'Mở chỗ hay sai' };
   function taskLink(t) {
     if (MO[t.mo]) return '<button class="btn btn-sm btn-solid plan-drill" data-act="mo" data-mo="' + t.mo + '">' + MO[t.mo] + '</button>';
     const ch = +t.chuong;
@@ -217,8 +218,26 @@
       '<p class="plan-foot">Lập lúc ' + new Date(plan.made).toLocaleString('vi-VN') + '. <button class="link" data-act="clear-plan">Xoá kế hoạch</button></p></div>';
   }
 
+  // khung "Việc hôm nay" ở đầu trang chủ: chỉ ngày đang học, ngày mai thu gọn
+  function paintToday() {
+    if (!todayHost) return;
+    if (!plan) {
+      todayHost.innerHTML = '<p>Chưa có kế hoạch.</p>' + (window.PLAN_N5 ? '<button class="btn btn-solid" data-act="load-n5">Dùng kế hoạch ôn thi N5</button>' : '');
+      return;
+    }
+    const d = plan.data;
+    const ds = planDates(d, +plan.form.perWeek || 5);
+    const today = new Date(new Date().toDateString());
+    const i = ds.findIndex((x) => x.toDateString() === today.toDateString());
+    const j = ds.findIndex((x) => x > today);
+    todayHost.innerHTML = (i >= 0 ? renderDay(d.buoi[i], i, ds[i], today) : '<p>Hôm nay không có việc trong lịch.</p>') +
+      (j >= 0 ? '<details class="plan-next"><summary>Buổi tiếp theo</summary>' + renderDay(d.buoi[j], j, ds[j], today) + '</details>' : '');
+  }
+
   function paint() {
     if (!host) return;
+    const old = host.querySelector('details.plan');
+    const open = (old && old.open) || message || busy;
     const hasKey = !!getKey();
     const controls =
       (window.PLAN_N5 ? '<div class="plan-preset"><p><b>Kế hoạch có sẵn:</b> ôn thi N5 ngày 6/12, xếp theo lịch trường, không cần khoá API.</p><button class="btn btn-solid" data-act="load-n5">' + (plan && plan.data && plan.data.ten ? 'Nạp lại kế hoạch N5' : 'Dùng kế hoạch ôn thi N5') + '</button></div>' : '') +
@@ -237,10 +256,11 @@
       '<p class="plan-note">Khoá chỉ nằm trong trình duyệt này và chỉ được gửi tới api.anthropic.com, cùng bản tóm tắt số từ, kanji, mẫu đã thuộc và những mục hay sai. Mỗi lần lập tốn một khoản nhỏ trong tài khoản API của bạn. Nên tạo một khoá riêng có đặt hạn mức chi tiêu, và đừng dùng trên máy dùng chung.</p>' +
       '';
     host.innerHTML =
-      '<details class="plan"' + (plan || message || busy ? ' open' : '') + '><summary><span class="plan-title">Kế hoạch học</span> <span class="plan-beta">có AI, bản thử</span></summary>' +
+      '<details class="plan"' + (open ? ' open' : '') + '><summary><span class="plan-title">Cả lịch ôn</span></summary>' +
       '<div class="plan-body">' + (plan
         ? renderPlan() + '<details class="plan-ctl"' + (message || busy ? ' open' : '') + '><summary>Đổi kế hoạch hoặc nhờ AI lập lại</summary>' + controls + '</details>'
         : controls) + '</div></details>';
+    paintToday();
   }
 
   function onChange(ev) {
@@ -255,8 +275,11 @@
     else if (t.dataset && t.dataset.done) {
       plan.done[t.dataset.done] = t.checked;
       JP.store(PLAN, plan);
-      t.closest('.plan-task').classList.toggle('is-done', t.checked);
-      const prog = host.querySelector('.plan-prog');
+      document.querySelectorAll('input[data-done="' + t.dataset.done + '"]').forEach((x) => {
+        x.checked = t.checked;
+        x.closest('.plan-task').classList.toggle('is-done', t.checked);
+      });
+      const prog = host && host.querySelector('.plan-prog');
       if (prog) {
         const total = plan.data.buoi.reduce((n, b) => n + (b.viec || []).length, 0);
         prog.textContent = 'Đã xong ' + Object.keys(plan.done).filter((k) => plan.done[k]).length + ' trên ' + total + ' việc.';
@@ -273,16 +296,16 @@
     else if (a.dataset.act === 'load-n5') {
       if (plan && Object.keys(plan.done || {}).length && !confirm('Nạp lại sẽ xoá các dấu tick đã làm. Tiếp tục?')) return;
       plan = { made: Date.now(), form: { perWeek: 6 }, data: window.PLAN_N5, done: {} };
-      JP.store(PLAN, plan); JP.store(PLAN_OFF, false); message = ''; paint();
+      JP.store(PLAN, plan); JP.store(PLAN_OFF, false); message = ''; paint(); paintToday();
     }
     else if (a.dataset.act === 'clear-plan') { plan = null; JP.store(PLAN, null); JP.store(PLAN_OFF, true); paint(); }
     else if (a.dataset.act === 'drill') { ev.preventDefault(); JP.drill && JP.drill.open(Array.from(a.dataset.chars), a.dataset.mode); }
     else if (a.dataset.act === 'mo') {
       ev.preventDefault();
       const mo = a.dataset.mo;
-      if (mo === 'type' || mo === 'tips') JP.go(mo); else JP.gapView && JP.gapView.open(mo === 'kanjiwords' ? 'kanji' : mo);
+      if (mo === 'type' || mo === 'tips' || mo === 'mistakes') JP.go(mo); else JP.gapView && JP.gapView.open(mo === 'kanjiwords' ? 'kanji' : mo);
     }
-    else if (a.dataset.act === 'review') { ev.preventDefault(); JP.startReview && JP.startReview(false); }
+    else if (a.dataset.act === 'review') { ev.preventDefault(); JP.startReview && JP.startReview('due'); }
   }
 
   JP.planner = {
@@ -291,6 +314,12 @@
       host.addEventListener('change', onChange);
       host.addEventListener('click', onClick);
       paint();
+    },
+    mountToday(el) {
+      todayHost = el;
+      el.addEventListener('change', onChange);
+      el.addEventListener('click', onClick);
+      paintToday();
     },
   };
 })();

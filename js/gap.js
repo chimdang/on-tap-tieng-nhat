@@ -5,15 +5,20 @@
   const $ = JP.$;
   const esc = JP.esc;
   const host = $('v-gap');
+  const clean = (s) => String(s || '').split('/')[0].replace(/[（(][^）)]*[）)]/g, '').replace(/[～〜\s]/g, '');
+  const flat = (groups) => [].concat.apply([], (groups || []).map((g) => g.items));
+  // từ trong danh sách học gấp mà bảng tần suất chưa có thì thêm vào cuối
+  const inFreq = new Set(flat(window.TAN_SUAT).map((x) => clean(x.w)));
+  const extra = flat(window.HOC_GAP).filter((x) => !inFreq.has(clean(x.w))).map((x) => ({ w: x.w, r: x.r, vi: x.vi }));
+  const FREQ = (window.TAN_SUAT || []).concat(extra.length ? [{ key: 'them', ten: 'Thêm từ danh sách học gấp', items: extra }] : []);
   const SETS = {
     gap: { ten: 'Từ cần học gấp', note: 'Lọc từ phần trùng giữa từ vựng trên web và 4 đề của trường. Học lần lượt từ trái sang phải.', groups: window.HOC_GAP || [] },
     kanji: { ten: 'Từ viết bằng kanji', note: '★ là từ có trong 3 hoặc 4 đề của trường. Đọc cả từ, vì đề hay hỏi cách đọc của từ.', groups: window.TU_KANJI || [] },
-    freq: { ten: 'Từ hay ra trong đề', note: 'Xếp theo số đề (trong 4 đề của trường, gồm cả bài nghe) có từ đó. Máy đếm tự động nên thứ tự chỉ gần đúng.', groups: window.TAN_SUAT || [] },
+    freq: { ten: 'Từ hay ra trong đề', note: 'Xếp theo số đề (trong 4 đề của trường, gồm cả bài nghe) có từ đó. Máy đếm tự động nên thứ tự chỉ gần đúng.', groups: FREQ },
   };
   const KEY = 'jp-gap';
 
   // từ nào trùng với từ vựng trên web thì dùng chung mã tiến độ, để cũng hiện trong "Ôn hôm nay"
-  const clean = (s) => String(s || '').split('/')[0].replace(/[（(][^）)]*[）)]/g, '').replace(/[～〜\s]/g, '');
   const known = {};
   JP.vocab.forEach((e) => { known[clean(e.w) + '|' + clean(e.r || e.w)] = e.id; });
   Object.keys(SETS).forEach((k) => {
@@ -184,6 +189,8 @@
     count: SETS.gap.all.length,
     kanjiCount: SETS.kanji.all.length,
     freqCount: SETS.freq.all.length,
+    freqItems: SETS.freq.all,
+    words: [].concat(SETS.gap.all, SETS.kanji.all, SETS.freq.all),
     open(name) { ui.set = SETS[name] ? name : 'gap'; save(); JP.go('gap'); },
     show() { render(); window.scrollTo(0, 0); },
     hide() { stop(); },

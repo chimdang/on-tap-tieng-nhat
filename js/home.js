@@ -24,56 +24,57 @@
     });
     return rows;
   }
-  function dueItems() {
-    const out = [];
-    const now = Date.now();
-    const srs = JP.srs();
-    const vById = {}, pById = {};
-    JP.vocab.forEach((e) => { vById[e.id] = e; });
-    JP.CHAPTERS.forEach((ch) => ((JP.grammar[ch] || {}).patterns || []).forEach((p) => { pById[p.id] = p; }));
-    Object.keys(srs).forEach((id) => {
-      if (srs[id].due > now) return;
-      if (vById[id]) out.push({ id, type: 'v', e: vById[id] });
-      else if (id.startsWith('k|') && JP.kanjiBy[id.slice(2)]) out.push({ id, type: 'k', e: JP.kanjiBy[id.slice(2)] });
-      else if (pById[id]) out.push({ id, type: 'g', e: pById[id] });
-    });
-    return out.sort((a, b) => srs[a.id].due - srs[b.id].due);
-  }
-  // Mục mới để học tiếp: lấy từ chương nhỏ nhất còn chữ chưa học
+  // Mục mới: từ hay ra trong đề trước (4 đề, rồi 3, 2...), hết thì theo thứ tự chương
   function newItems(n) {
     const out = [];
+    const have = new Set();
+    const push = (it) => { if (it && !have.has(it.id) && out.length < n) { have.add(it.id); out.push(it); } };
+    ((JP.gapView && JP.gapView.freqItems) || []).forEach((x) => { if (JP.isNew(x.id)) push(JP.itemOf(x.id)); });
     for (const ch of JP.CHAPTERS) {
-      JP.kanji.filter((e) => e.ch === ch && JP.isNew('k|' + e.k)).forEach((e) => out.push({ id: 'k|' + e.k, type: 'k', e }));
-      JP.vocab.filter((e) => e.ch === ch && e.vi && JP.isNew(e.id)).forEach((e) => out.push({ id: e.id, type: 'v', e }));
-      ((JP.grammar[ch] || {}).patterns || []).filter((p) => p.pat && JP.isNew(p.id)).forEach((p) => out.push({ id: p.id, type: 'g', e: p }));
       if (out.length >= n) break;
+      JP.kanji.filter((e) => e.ch === ch && JP.isNew(e.id)).forEach((e) => push(JP.itemOf(e.id)));
+      JP.vocab.filter((e) => e.ch === ch && e.vi && JP.isNew(e.id)).forEach((e) => push(JP.itemOf(e.id)));
     }
-    return out.slice(0, n);
+    return out;
   }
 
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const bar = (a, b) => '<span class="bar" role="img" aria-label="Đã thuộc ' + a + ' trên ' + b + '"><i style="width:' + pct(a, b) + '%"></i></span>';
 
+  let chOpen = false;
+  function countdown() {
+    const days = (window.PLAN_N5 || {}).buoi;
+    if (!days) return '';
+    const exam = new Date(days[days.length - 1].ngay + 'T00:00:00');
+    const n = Math.round((exam - new Date(new Date().toDateString())) / 864e5);
+    if (n < 0) return '';
+    const d = exam.getDate() + '/' + (exam.getMonth() + 1);
+    return '<p class="home-count">' + (n ? 'Còn <b>' + n + '</b> ngày nữa thi N5 (' + d + ')' : '<b>Hôm nay thi N5.</b> Chúc bạn làm bài tốt.') + '</p>';
+  }
+  const tool = (id, ten, ta) => '<button class="tool" id="' + id + '"><b>' + ten + '</b><span>' + ta + '</span></button>';
+
   function paintHome() {
     const rows = stats();
-    const due = dueItems().length;
+    const due = JP.dueItems().length;
+    const weak = JP.weakItems().length;
     const tot = rows.reduce((a, r) => ({ v: a.v + r.v.length, vd: a.vd + r.vDone, k: a.k + r.k.length, kd: a.kd + r.kDone, g: a.g + r.g.length, gd: a.gd + r.gDone }), { v: 0, vd: 0, k: 0, kd: 0, g: 0, gd: 0 });
     home.innerHTML =
-      '<div class="today"><div class="today-main"><h2>Ôn hôm nay</h2>' +
-      '<p class="today-n">' + (due ? 'Có <b>' + due + '</b> mục đến hạn ôn.' : 'Chưa có mục nào đến hạn.') + '</p>' +
-      '<div class="row"><button class="btn btn-solid" id="go-review">' + (due ? 'Bắt đầu ôn' : 'Học mục mới') + '</button>' +
-      (due ? '<button class="btn" id="go-new">Học thêm mục mới</button>' : '') + '</div>' +
-      '<p class="today-tip">Mỗi mục bạn nhớ được sẽ đến hạn ôn lại sau 1, 3, 7, 14 ngày. Mục bạn quên sẽ quay lại ngay.</p></div>' +
-      '<dl class="today-sum"><div><dt>Từ vựng</dt><dd><b>' + tot.vd + '</b> trên ' + tot.v + '</dd></div>' +
-      '<div><dt>Kanji</dt><dd><b>' + tot.kd + '</b> trên ' + tot.k + '</dd></div>' +
-      '<div><dt>Mẫu ngữ pháp</dt><dd><b>' + tot.gd + '</b> trên ' + tot.g + '</dd></div></dl></div>' +
-      '<div class="gap-entry"><div><h2>Mẹo và dạng đề</h2><p>Từng phần thi hỏi gì, bẫy ở đâu, ngữ pháp nào lặp lại.</p></div><button class="btn btn-solid" id="go-tips">Đọc</button></div>' +
-      (JP.gapView && JP.gapView.freqCount ? '<div class="gap-entry"><div><h2>Từ hay ra trong đề</h2><p>' + JP.gapView.freqCount + ' từ xếp theo số đề có từ đó: 4, 3, 2, 1 đề.</p></div><button class="btn btn-solid" id="go-freq">Học ngay</button></div>' : '') +
-      (JP.gapView && JP.gapView.count ? '<div class="gap-entry"><div><h2>Từ cần học gấp</h2><p>' + JP.gapView.count + ' từ hay gặp trong đề của trường: lật thẻ và ôn nhanh.</p></div><button class="btn btn-solid" id="go-gap">Học ngay</button></div>' : '') +
-      (JP.gapView && JP.gapView.kanjiCount ? '<div class="gap-entry"><div><h2>Từ viết bằng kanji</h2><p>' + JP.gapView.kanjiCount + ' từ theo chủ đề, kèm nhóm chữ dễ nhầm.</p></div><button class="btn btn-solid" id="go-kanji-words">Học ngay</button></div>' : '') +
-      '<div class="gap-entry"><div><h2>Điền nghĩa từ vựng</h2><p>Hiện từ tiếng Nhật, bạn tự gõ nghĩa. Chọn theo chương hoặc từ cần học gấp.</p></div><button class="btn btn-solid" id="go-type">Làm bài</button></div>' +
+      countdown() +
+      '<h2 class="home-h">Việc hôm nay</h2><div id="plan-today"></div>' +
+      '<h2 class="home-h">Ôn lại</h2><div class="tools">' +
+      tool('go-review', 'Ôn hôm nay', due ? due + ' mục đến hạn' : 'Chưa có mục đến hạn, học từ mới') +
+      tool('go-weak', 'Chỗ hay sai', weak ? weak + ' chỗ cần xem lại' : 'Chưa có chỗ nào') + '</div>' +
+      '<h2 class="home-h">Luyện cho đề thi</h2><div class="tools">' +
+      tool('go-freq', 'Từ hay ra', ((JP.gapView || {}).freqCount || 0) + ' từ, xếp theo số đề') +
+      tool('go-kanji-words', 'Từ viết bằng kanji', 'Theo chủ đề và chữ dễ nhầm') +
+      tool('go-type', 'Điền nghĩa', 'Tự gõ nghĩa tiếng Việt') +
+      tool('go-tips', 'Mẹo và dạng đề', 'Từng phần hỏi gì, bẫy ở đâu') + '</div>' +
       '<div id="planner"></div>' +
-      '<h2 class="toc-title">Mục lục</h2><div class="toc">' +
+      '<details class="chapters"' + (chOpen ? ' open' : '') + '><summary>Học theo chương</summary>' +
+      '<dl class="ch-sum"><div><dt>Từ vựng đã thuộc</dt><dd><b>' + tot.vd + '</b> trên ' + tot.v + '</dd></div>' +
+      '<div><dt>Kanji đã thuộc</dt><dd><b>' + tot.kd + '</b> trên ' + tot.k + '</dd></div>' +
+      '<div><dt>Mẫu ngữ pháp đã hiểu</dt><dd><b>' + tot.gd + '</b> trên ' + tot.g + '</dd></div></dl>' +
+      '<div class="toc">' +
       rows.map((r) =>
         '<div class="toc-row"><div class="cell toc-num" aria-hidden="true"><span lang="ja">' + r.ch + '</span></div>' +
         '<h3 class="toc-h">Chương ' + r.ch + '</h3>' +
@@ -86,8 +87,9 @@
         (r.g.length ? '<div class="toc-col"><a class="toc-link" href="#grammar" data-open="grammar" data-ch="' + r.ch + '">Ngữ pháp</a>' : '<div class="toc-col"><span class="toc-link">Ngữ pháp</span><p class="toc-empty">Chưa có dữ liệu cho chương này.</p></div><div hidden>') +
         '<p class="toc-meta">' + r.g.length + ' mẫu, đã thuộc ' + r.gDone + '</p>' + bar(r.gDone, r.g.length) +
         '<p class="toc-secs">' + r.secs.map((s) => '<a href="#grammar" data-open="grammar" data-ch="' + r.ch + '" data-sec="' + s + '">' + r.ch + s + '</a>').join('') + '</p></div></div>').join('') +
-      '</div><p class="reset-row"><button class="link" id="reset-all">Xoá toàn bộ tiến độ</button></p>';
-    if (JP.planner) JP.planner.mount($('planner'));
+      '</div><p class="reset-row"><button class="link" id="reset-all">Xoá toàn bộ tiến độ</button></p></details>';
+    home.querySelector('.chapters').addEventListener('toggle', (ev) => { chOpen = ev.target.open; });
+    if (JP.planner) { JP.planner.mount($('planner')); JP.planner.mountToday($('plan-today')); }
   }
 
   home.addEventListener('click', (ev) => {
@@ -105,37 +107,37 @@
       JP.go(a.dataset.open);
       return;
     }
-    if (ev.target.id === 'go-tips') JP.go('tips');
-    else if (ev.target.id === 'go-freq') JP.gapView.open('freq');
-    else if (ev.target.id === 'go-type') JP.go('type');
-    else if (ev.target.id === 'go-gap') JP.gapView.open('gap');
-    else if (ev.target.id === 'go-kanji-words') JP.gapView.open('kanji');
-    else if (ev.target.id === 'go-review') startReview(false);
-    else if (ev.target.id === 'go-new') startReview(true);
-    else if (ev.target.id === 'reset-all' && confirm('Xoá toàn bộ tiến độ ôn tập?')) { JP.resetProgress(); }
+    const b = ev.target.closest('button');
+    const id = b && b.id;
+    if (id === 'go-tips') JP.go('tips');
+    else if (id === 'go-freq') JP.gapView.open('freq');
+    else if (id === 'go-type') JP.go('type');
+    else if (id === 'go-kanji-words') JP.gapView.open('kanji');
+    else if (id === 'go-review') startReview('due');
+    else if (id === 'go-weak') JP.go('mistakes');
+    else if (id === 'reset-all' && confirm('Xoá toàn bộ tiến độ ôn tập?')) { JP.resetProgress(); }
   });
 
   // ---- phiên ôn
   let flash;
   function cardFor(it, flipped) {
-    const tag = it.type === 'v' ? 'Từ vựng, chương ' + it.e.ch + it.e.sec : it.type === 'k' ? 'Kanji, chương ' + it.e.ch : 'Ngữ pháp, chương ' + it.e.ch + it.e.sec;
-    const body = it.type === 'v' ? JP.vocabCard(it.e, flipped, 'jv') : it.type === 'k' ? JP.kanjiCard(it.e, flipped) : JP.patternCard(it.e, flipped);
-    return '<p class="fc-tagline">' + esc(tag) + '</p>' + body;
+    return '<p class="fc-tagline">' + esc(JP.itemTag(it)) + '</p>' + JP.itemCard(it, flipped);
   }
-  function startReview(forceNew) {
-    let queue = forceNew ? newItems(10) : dueItems().slice(0, 30);
-    if (!forceNew && queue.length < 10) {
+  // mode: 'due' (đến hạn, thiếu thì thêm từ mới) hoặc 'weak' (chỗ hay sai)
+  function startReview(mode) {
+    let queue = mode === 'weak' ? JP.weakItems().slice(0, 30) : JP.dueItems().slice(0, 30);
+    if (mode !== 'weak' && queue.length < 10) {
       const have = new Set(queue.map((q) => q.id));
-      queue = queue.concat(newItems(10 - queue.length).filter((q) => !have.has(q.id)));
+      queue = queue.concat(newItems(10).filter((q) => !have.has(q.id)).slice(0, 10 - queue.length));
     }
-    review.innerHTML = '<p class="back-row"><button class="link" id="back-home">Về mục lục</button></p><h2 class="review-title">Ôn hôm nay</h2><div id="rflash"></div>';
+    review.innerHTML = '<p class="back-row"><button class="link" id="back-home">Về mục lục</button></p><h2 class="review-title">' + (mode === 'weak' ? 'Ôn chỗ hay sai' : 'Ôn hôm nay') + '</h2><div id="rflash"></div>';
     review.querySelector('#back-home').onclick = () => JP.go('home');
     flash = JP.flash($('rflash'), {
       items: () => queue.slice(),
-      render: (it, flipped) => cardFor(it, flipped),
-      speak: (it, flipped) => (it.type === 'v' && !flipped ? JP.firstReading(it.e) : it.type === 'k' && flipped && it.e.words[0] ? it.e.words[0].r.split('/')[0].replace(/\s/g, '') : ''),
+      render: cardFor,
+      speak: JP.itemSpeak,
       onRate: (it, ok) => JP.rate(it.id, ok),
-      empty: 'Xong lượt ôn. Bạn có thể quay về mục lục hoặc học thêm.',
+      empty: 'Xong lượt ôn. Bạn có thể quay về mục lục.',
       restart: false,
     });
     JP.go('review');
