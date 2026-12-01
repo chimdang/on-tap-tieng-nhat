@@ -171,7 +171,7 @@
     return d ? ' <button class="btn btn-sm btn-solid plan-drill" data-act="drill" data-mode="' + d.mode + '" data-chars="' + esc(d.chars.join('')) + '">' + esc(d.label) + '</button>' : '';
   }
 
-  const MO = { gap: 'Mở từ học gấp', kanjiwords: 'Mở từ viết bằng kanji', type: 'Mở điền nghĩa', freq: 'Mở từ hay ra', tips: 'Mở mẹo và dạng đề', mistakes: 'Mở chỗ hay sai' };
+  const MO = { gap: 'Mở từ học gấp', kanjiwords: 'Mở từ viết bằng kanji', type: 'Mở điền nghĩa', freq: 'Mở từ hay ra', tips: 'Mở mẹo và dạng đề', mistakes: 'Mở chỗ hay sai', today: 'Mở từ ưu tiên' };
   function taskLink(t) {
     if (MO[t.mo]) return '<button class="btn btn-sm btn-solid plan-drill" data-act="mo" data-mo="' + t.mo + '">' + MO[t.mo] + '</button>';
     const ch = +t.chuong;
@@ -191,7 +191,9 @@
 
   function renderDay(b, i, date, today) {
     const isToday = date.toDateString() === today.toDateString();
-    const tasks = (b.viec || []).map((t, k) => {
+    const list = (b.viec || []).map((t, k) => ({ t, k }));
+    if (list.every((x) => x.t.gio)) list.sort((x, y) => x.t.gio.localeCompare(y.t.gio));
+    const tasks = list.map(({ t, k }) => {
       const id = 's' + i + 't' + k;
       return '<li class="plan-task' + (plan.done[id] ? ' is-done' : '') + '"><label><input type="checkbox" data-done="' + id + '"' + (plan.done[id] ? ' checked' : '') + '>' +
         (t.gio ? '<span class="plan-time">' + esc(t.gio) + '</span> ' : '') + '<span class="plan-kind">' + esc(TYPE_NAME[t.loai] || 'Việc') + '</span> <span class="plan-text">' + esc(t.noi_dung || '') + '</span></label>' +

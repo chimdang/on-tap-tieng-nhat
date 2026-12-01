@@ -18,6 +18,19 @@
       '<h2 class="review-title">Mẹo và dạng đề N5</h2>' +
       '<p class="gap-note">Tóm tắt từ tài liệu luyện đề của trường và 4 đề: Luyện đề 01, 7/2024, 7/2025, 12/2025. Bốn đề là mẫu nhỏ, nên "hay ra" không có nghĩa là chắc chắn ra.</p>' +
 
+      sec('10 mẫu ngữ pháp học gấp', table(['Mẫu', 'Ví dụ và nghĩa'], [
+        [ja('に、で、を、が'), ja('公園（こうえん）で遊（あそ）びます') + ': chơi ở công viên'],
+        [ja('〜まえに、〜あとで、〜てから'), ja('寝（ね）るまえに本（ほん）を読（よ）みます') + ': đọc sách trước khi ngủ'],
+        [ja('〜がほしい、〜たい'), ja('カメラがほしいです') + ': muốn có máy ảnh'],
+        [ja('〜ましょうか'), ja('持（も）ちましょうか') + ': để tôi cầm giúp nhé?'],
+        [ja('何（なに）か、何も'), ja('何も買（か）いませんでした') + ': đã không mua gì'],
+        [ja('まだ、もう'), ja('いいえ、まだです') + ': chưa'],
+        [ja('V (bỏ ます) + に行（い）きます'), ja('本を借（か）りに行きます') + ': đi mượn sách'],
+        [ja('〜たり〜たりします'), ja('読（よ）んだり寝（ね）たりします') + ': lúc đọc, lúc ngủ'],
+        [ja('〜ながら'), ja('食（た）べながら話（はな）します') + ': vừa ăn vừa nói'],
+        ['Câu bổ nghĩa cho danh từ', ja('母（はは）がくれたカメラ') + ': máy ảnh mẹ cho'],
+      ])) +
+
       sec('Cấu trúc đề', table(['Phần', 'Phút', 'Các câu (đề 2024 và 2025)'], [
         ['Chữ và Từ vựng', '25', 'M1 đọc chữ Hán 7 · M2 cách viết 5 · M3 điền từ 6 · M4 câu cùng nghĩa 3'],
         ['Ngữ pháp và Đọc hiểu', '50', 'M1 điền vào câu 9 · M2 sắp xếp ★ 4 · M3 điền vào đoạn văn 4 · đọc ngắn 2, đọc vừa 2, tìm thông tin 1'],

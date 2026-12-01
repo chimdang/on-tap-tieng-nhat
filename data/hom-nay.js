@@ -1,0 +1,40 @@
+// Từ ưu tiên ngày 1/12: từ chương 8 đến 14 có trong 3 hoặc 4 đề của trường.
+window.HOM_NAY = [
+  { key: 'kj', ten: 'Chữ Hán hay bị hỏi', items: [
+    { w: '店', r: 'みせ', vi: 'cửa hàng' },
+    { w: '前', r: 'まえ', vi: 'phía trước' },
+    { w: '午後', r: 'ごご', vi: 'buổi chiều' },
+    { w: '空', r: 'そら', vi: 'bầu trời' },
+    { w: '天気', r: 'てんき', vi: 'thời tiết' },
+    { w: '立ちます', r: 'たちます', vi: 'đứng' },
+    { w: '多い', r: 'おおい', vi: 'nhiều' },
+  ] },
+  { key: 'dt', ten: 'Động từ', items: [
+    { w: '話します', r: 'はなします', vi: 'nói chuyện' },
+    { w: '作ります', r: 'つくります', vi: 'làm, nấu' },
+    { w: '持ちます', r: 'もちます', vi: 'cầm, có' },
+    { w: '書きます', r: 'かきます', vi: 'viết' },
+    { w: '着きます', r: 'つきます', vi: 'đến nơi' },
+    { w: '使います', r: 'つかいます', vi: 'dùng, sử dụng' },
+  ] },
+  { key: 'tt', ten: 'Tính từ, phó từ', items: [
+    { w: '好き', r: 'すき', vi: 'thích' },
+    { w: '上手', r: 'じょうず', vi: 'giỏi' },
+    { w: '近い', r: 'ちかい', vi: 'gần' },
+    { w: '色々', r: 'いろいろ', vi: 'nhiều loại' },
+    { w: 'もう', r: 'もう', vi: 'đã, rồi' },
+  ] },
+  { key: 'dnt', ten: 'Danh từ', items: [
+    { w: '電車', r: 'でんしゃ', vi: 'tàu điện' },
+    { w: 'バス', r: 'バス', vi: 'xe buýt' },
+    { w: '桜', r: 'さくら', vi: 'hoa anh đào' },
+    { w: '歌', r: 'うた', vi: 'bài hát' },
+    { w: '色', r: 'いろ', vi: 'màu sắc' },
+    { w: '月', r: 'つき', vi: 'mặt trăng' },
+    { w: '母', r: 'はは', vi: 'mẹ (của mình)' },
+    { w: '箸', r: 'はし', vi: 'đũa' },
+    { w: 'アイスクリーム', r: 'アイスクリーム', vi: 'kem' },
+    { w: 'お願い', r: 'おねがい', vi: 'lời nhờ vả' },
+    { w: 'こと', r: 'こと', vi: 'việc, chuyện' },
+  ] },
+];
