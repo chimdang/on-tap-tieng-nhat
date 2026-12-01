@@ -32,8 +32,8 @@
       ])) +
 
       sec('Cấu trúc đề', table(['Phần', 'Phút', 'Các câu (đề 2024 và 2025)'], [
-        ['Chữ và Từ vựng', '25', 'M1 đọc chữ Hán 7 · M2 cách viết 5 · M3 điền từ 6 · M4 câu cùng nghĩa 3'],
-        ['Ngữ pháp và Đọc hiểu', '50', 'M1 điền vào câu 9 · M2 sắp xếp ★ 4 · M3 điền vào đoạn văn 4 · đọc ngắn 2, đọc vừa 2, tìm thông tin 1'],
+        ['Chữ và Từ vựng', '20', 'M1 đọc chữ Hán 7 · M2 cách viết 5 · M3 điền từ 6 · M4 câu cùng nghĩa 3'],
+        ['Ngữ pháp và Đọc hiểu', '40', 'M1 điền vào câu 9 · M2 sắp xếp ★ 4 · M3 điền vào đoạn văn 4 · đọc ngắn 2, đọc vừa 2, tìm thông tin 1'],
         ['Nghe hiểu', '30', 'M1 hiểu việc phải làm 7 · M2 hiểu điểm chính 6 · M3 nói theo tranh 5 · M4 đáp nhanh 6'],
       ]) + '<p class="gap-note">Luyện đề 01 dài hơn đề thật ở phần Chữ và Từ vựng (35 câu).</p>') +
 
