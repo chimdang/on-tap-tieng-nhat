@@ -417,7 +417,9 @@ button { font: inherit; color: inherit; }
 mark { background: var(--hl); color: inherit; padding: 0 2px; }
 .cloze { font-size: 1.75rem; font-weight: 600; line-height: 2.1; }
 .blank { display: inline-block; width: 3.2em; height: 1.1em; margin: 0 4px; border-bottom: 3px solid var(--ink); vertical-align: -3px; }
-.cloze-full { font-size: 1.25rem; }
+.cloze-full { font-size: 1.25rem; display: block; }
+.g-vi { display: block; margin-top: 6px; font-weight: 600; }
+.g-note { display: block; margin-top: 4px; color: var(--muted, inherit); font-size: .95rem; }
 ruby rt { font-size: .5em; font-weight: 400; }
 
 /* ---- Mục lục ---- */

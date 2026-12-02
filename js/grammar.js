@@ -19,6 +19,25 @@
   const byId = {};
   ALL.forEach((p) => { byId[p.id] = p; });
 
+  // Bài tập điền từ viết tay (data/bai-tap-np.js): 1 chỗ trống, 4 đáp án cùng loại, có nghĩa và ghi chú.
+  // Chữ Hán kèm cách đọc dạng 漢字{かんじ}.
+  const rb = (s) => s.replace(/([一-龯々]+)\{([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+  const plain = (s) => s.replace(/\{[^}]+\}/g, '');
+  const BANK = [];
+  const bankCount = {};
+  (window.BAI_TAP_NP || []).forEach((r) => {
+    const ch = +r[0];
+    bankCount[ch] = (bankCount[ch] || 0) + 1;
+    BANK.push({ id: 'q|' + ch + '|' + bankCount[ch], ch, sec: r[1], q: r[2], a: r[3], d: r[4], vi: r[5], note: r[6], de: !!r[7] });
+  });
+  const BLANK = '<span class="blank"></span>';
+  JP.gq = {
+    bank: BANK,
+    question: (c) => rb(esc(c.q)).replace(/＿/g, BLANK),
+    filled: (c) => rb(esc(c.q)).replace(/＿/g, '<mark>' + rb(esc(c.a)) + '</mark>'),
+    plain,
+  };
+
   // mặt thẻ ghi nhớ của một mẫu câu
   JP.patternCard = (p, flipped) => {
     const front = '<p class="flash-pattern" lang="ja">' + esc(p.title) + '</p><p class="flash-where">Chương ' + p.ch + ', bài ' + p.sec + '</p>';
@@ -105,38 +124,30 @@
 
   // ===== Điền từ =====
   let quiz, recent = [];
-  const FALLBACK = ['は', 'が', 'を', 'に', 'で', 'と', 'も', 'の', 'へ', 'から', 'まで', 'です', 'ですか', 'ね', 'よ', 'より', 'や'];
   function clozeQuestion() {
-    const pool = scope.filter(CLOZE);
+    const pool = scope.filter(BANK);
     if (!pool.length) return null;
     let cand = pool.filter((c) => recent.indexOf(c.id) < 0);
     if (!cand.length) cand = pool;
     const c = JP.order(cand)[0];
-    recent.push(c.id); if (recent.length > 4) recent.shift();
-    const ans = c.a.join('・');
-    const others = [];
-    const seen = { [ans]: true };
-    JP.shuffle(CLOZE.filter((x) => x.id !== c.id && x.a.length === c.a.length)).forEach((x) => {
-      const t = x.a.join('・');
-      if (others.length < 3 && !seen[t]) { seen[t] = true; others.push(t); }
-    });
-    if (c.a.length === 1) JP.shuffle(FALLBACK).forEach((t) => { if (others.length < 3 && !seen[t]) { seen[t] = true; others.push(t); } });
-    const opts = JP.shuffle([ans].concat(others));
+    recent.push(c.id); if (recent.length > 6) recent.shift();
+    const opts = JP.shuffle([c.a].concat(c.d));
     return {
       id: c.id,
       ask: 'Chọn từ điền vào chỗ trống',
-      prompt: '<p class="cloze" lang="ja">' + c.q + '</p>',
-      hint: 'Chương ' + c.ch + ', bài ' + c.sec,
-      options: opts.map((o) => ({ html: esc(o), plain: esc(o), lang: 'ja' })),
-      answer: opts.indexOf(ans),
-      explain: '<span class="cloze-full" lang="ja">' + c.full + '</span>',
+      prompt: '<p class="cloze" lang="ja">' + JP.gq.question(c) + '</p>',
+      hint: 'Chương ' + c.ch + ', bài ' + c.sec + (c.de ? ' · dạng hay ra trong đề' : ''),
+      options: opts.map((o) => ({ html: rb(esc(o)), plain: esc(plain(o)), lang: 'ja' })),
+      answer: opts.indexOf(c.a),
+      explain: '<span class="cloze-full" lang="ja">' + JP.gq.filled(c) + '</span>' +
+        '<span class="g-vi">' + esc(c.vi) + '</span><span class="g-note">' + esc(c.note) + '</span>',
     };
   }
   function buildCloze() {
     $('gram-body').innerHTML = '<div id="gquiz"></div>';
     quiz = JP.quiz($('gquiz'), {
       next: clozeQuestion,
-      empty: 'Chưa có câu ví dụ để điền từ trong phạm vi này. Hãy chọn thêm chương hoặc bài.',
+      empty: 'Chưa có câu để điền từ trong phạm vi này. Hãy chọn thêm chương hoặc bài.',
       onAnswer: (q, ok) => JP.rate(q.id, ok),
     });
     quiz.next();

@@ -13,8 +13,9 @@
     JP.CHAPTERS.forEach((ch) => {
       const g = JP.grammar[ch] || {};
       (g.patterns || []).forEach((p) => add(p.id, 'g', p));
-      (g.cloze || []).forEach((c) => add(c.id, 'c', c));
+      // câu điền từ tự cắt từ slide (mã c|...) không còn dùng: nhiều câu thiếu ngữ cảnh. Thay bằng bộ viết tay (mã q|...).
     });
+    ((JP.gq && JP.gq.bank) || []).forEach((c) => add(c.id, 'q', c));
     // từ ví dụ của kanji (trắc nghiệm kanji ghi điểm theo từ)
     JP.kanji.forEach((k) => k.words.forEach((x) => add('kw|' + k.k + '|' + x.w, 'x', { w: x.w, r: x.r, vi: x.vi })));
     ((JP.gapView && JP.gapView.words) || []).forEach((x) => add(x.id, 'x', x));
@@ -43,7 +44,7 @@
     if (it.type === 'v') return 'Từ vựng, chương ' + e.ch + e.sec;
     if (it.type === 'k') return 'Kanji, chương ' + e.ch;
     if (it.type === 'g') return 'Ngữ pháp, chương ' + e.ch + e.sec;
-    if (it.type === 'c') return 'Điền từ ngữ pháp, chương ' + e.ch + e.sec;
+    if (it.type === 'c' || it.type === 'q') return 'Điền từ ngữ pháp, chương ' + e.ch + e.sec;
     return 'Từ hay gặp';
   };
   JP.itemCard = (it, flipped) => {
@@ -55,6 +56,11 @@
       return flipped
         ? '<div class="fc-main"><p class="cloze-full" lang="ja">' + e.full + '</p><p class="fc-mean" lang="ja">' + esc(e.a.join('・')) + '</p></div>'
         : '<div class="fc-front"><p class="cloze" lang="ja">' + e.q + '</p><p class="flash-hint">Điền gì vào chỗ trống? Bấm để lật</p></div>';
+    }
+    if (it.type === 'q') {
+      return flipped
+        ? '<div class="fc-main"><p class="cloze-full" lang="ja">' + JP.gq.filled(e) + '</p><p class="fc-mean">' + esc(e.vi) + '</p></div>'
+        : '<div class="fc-front"><p class="cloze" lang="ja">' + JP.gq.question(e) + '</p><p class="flash-hint">Điền gì vào chỗ trống? Bấm để lật</p></div>';
     }
     return flipped
       ? '<div class="fc-top">' + JP.sayBtn(first(e.r || e.w)) + '<span class="fc-read" lang="ja">' + esc(e.r || e.w) + '</span></div>' +
@@ -73,6 +79,7 @@
     if (it.type === 'k') return [esc(e.k), (e.vi || '') + (e.words[0] ? ' · ' + e.words[0].w + ' (' + e.words[0].r + ') ' + e.words[0].vi : '')];
     if (it.type === 'g') return [esc(e.title), (e.lines || []).slice(0, 2).join(' ')];
     if (it.type === 'c') return [e.q, 'Đáp án: ' + e.a.join('・')];
+    if (it.type === 'q') return [JP.gq.question(e), 'Đáp án: ' + JP.gq.plain(e.a) + ' · ' + e.vi];
     return [esc(e.w), (e.r && e.r !== e.w ? e.r + ' · ' : '') + e.vi];
   };
 })();
