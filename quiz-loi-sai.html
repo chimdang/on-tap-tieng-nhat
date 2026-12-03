@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz lỗi sai N5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f5; --card:#ffffff; --ink:#1d2b22; --muted:#5d6b62; --line:#dde5df;
+  --accent:#2f8f5b; --accent-soft:#e3f3ea; --rt:#2f8f5b;
+  --bad:#c0392b; --bad-soft:#fbe9e7; --warn-soft:#fff6dd; --star:#d68910;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+    --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+    --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14; --star:#f5b041;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+  --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+  --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14; --star:#f5b041;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 80px}
+h1{font-size:1.4rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:30px 0 4px}
+.sub{color:var(--muted);margin:0 0 12px}
+.secnote{color:var(--muted);margin:0 0 12px;font-size:.93rem}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.day{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left;min-width:0}
+.day b{display:block}
+.day span{font-size:.85rem;color:var(--muted)}
+.day[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.score{font-weight:600}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}
+.sum ul{margin:6px 0 0;padding-left:20px}
+.sum li{margin:3px 0}
+ruby rt{font-size:.5em;color:var(--rt);font-weight:500}
+body.nofuri ruby rt{visibility:hidden}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:11px}
+.q .tag{font-size:.8rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.q .tag .src{color:var(--bad);background:var(--bad-soft);border-radius:6px;padding:0 7px}
+.q .tag .new{color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:0 7px}
+.stem{font-family:"Noto Sans JP",sans-serif;font-size:1.3rem;line-height:2.3;margin:2px 0 6px}
+.stem u{text-decoration-thickness:2px;text-underline-offset:5px}
+.blank{display:inline-block;min-width:2.8em;border-bottom:2px solid var(--ink);margin:0 .2em;text-align:center;color:var(--accent);font-weight:700}
+.line{display:inline-block;width:3.2em;border-bottom:2px solid var(--ink);margin:0 .25em}
+.starline{display:inline-block;width:3.2em;border-bottom:2px solid var(--ink);margin:0 .25em;text-align:center;color:var(--star);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts.wide{grid-template-columns:1fr}
+.opt{font-family:"Noto Sans JP",sans-serif;font-size:1.08rem;line-height:2;text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;min-width:0}
+.opt b{display:inline-block;width:1.5em;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-size:.9rem}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{display:none;margin-top:10px;border-left:3px solid var(--accent);padding:4px 0 4px 10px;font-size:.95rem}
+.fb.bad{border-color:var(--bad)}
+.fb .tr{display:block;color:var(--muted)}
+.q.done .fb{display:block}
+.empty{color:var(--muted);padding:12px 0}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.stem{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 6px"><a href="./" style="color:var(--accent)">← Về trang ôn tiếng Nhật</a></p>
+  <h1>Quiz ôn lỗi sai N5</h1>
+  <p class="sub">Gom từ 4 đề bạn đã làm: 7/2025, Luyện đề N5-01, 12/2025, 7/2026 (đã dò với bảng đáp án chính thức). Mỗi phần có <b>câu bạn đã sai</b> (y như đề) và <b>câu tương tự</b> cùng điểm ngữ pháp/kanji. Chọn xong là hiện đáp án và giải thích.</p>
+
+  <div class="days" id="days">
+    <button class="day" data-day="homnay" aria-pressed="true"><b>Hôm nay (thứ 5, 3/12)</b><span>Ngữ pháp, câu ★, từ vựng điền từ</span></button>
+    <button class="day" data-day="ngaymai" aria-pressed="false"><b>Ngày mai (thứ 6, 4/12)</b><span>Kanji: đọc và viết</span></button>
+  </div>
+
+  <div class="sum" id="sum"></div>
+
+  <div class="bar">
+    <span class="score" id="score"></span>
+    <button class="chip" id="onlyWrong" aria-pressed="false">Chỉ làm câu còn sai</button>
+    <button class="chip" id="reset">Làm lại phần này</button>
+    <button class="chip" id="tFuri" aria-pressed="true">Hiện furigana</button>
+  </div>
+
+  <div id="quiz"></div>
+</div>
+
+<script>
+// Ký hiệu trong câu: 漢字{よみ} = furigana · ＿ = chỗ trống · [[...]] = phần gạch chân · ＿＿ = ô của câu ★ · ★＿ = ô ★
+const R = (s) => s
+  .replace(/\[\[(.+?)\]\]/g, '<u>$1</u>')
+  .replace(/([一-龯々]+)\{([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>')
+  .replace(/★＿/g, '<span class="starline">★</span>')
+  .replace(/＿＿/g, '<span class="line"></span>')
+  .replace(/＿/g, '<span class="blank">（　）</span>');
+
+const SUM = {
+  homnay: '<b>Điểm bạn hay sai (ngữ pháp, từ vựng):</b><ul>' +
+    '<li><b>Câu ★: sai 5 trên 8 câu</b> (đề 7/2026 sai cả 4). Bạn hay khoanh từ ở ô thứ 1–2. Cách làm: xếp đủ 4 ô thành câu, viết thứ tự ra nháp, đếm ★ ở ô mấy rồi mới khoanh.</li>' +
+    '<li><b>Không đọc manh mối trong câu:</b> しか → phủ định · まど<b>が</b> → あく · ようふく<b>も</b> → くつ<b>も</b> · trả lời "じてんしゃ" → hỏi 何で · "おねがいします" → ～ましょうか · ～<b>が</b>、(nhưng) → vế sau trái nghĩa.</li>' +
+    '<li><b>Trợ từ:</b> に với 着く · が với じょうず · と trong 何と読む · ぐらい/ごろ · khoảng thời gian + かかります không cần trợ từ · số か số (hoặc).</li>' +
+    '<li><b>Hình thức:</b> 行く バス · きれい<b>に</b> なる · 青い<b>の</b> / 好き<b>な</b>の.</li>' +
+    '<li><b>Từ vựng điền từ:</b> chọn từ không hợp vế "vì…": きたない → せんたく, あぶない → đừng trèo, あしが いたい → ゆっくり, かぜが ふく, バスを おりる, đếm cốc はい.</li></ul>',
+  ngaymai: '<b>Điểm bạn hay sai (kanji):</b><ul>' +
+    '<li><b>Đọc nhầm chữ gần giống:</b> 入る(はいる) / 走る(はしる) · 時(じ) / 分(ふん) · 目(め) / 耳(みみ) · 英語(えいご) / 映画(えいが).</li>' +
+    '<li><b>Phương hướng, vị trí:</b> 南(みなみ) · 左(ひだり) · 右(みぎ) · 東西南北.</li>' +
+    '<li><b>Âm đặc biệt:</b> 毎月(まいつき) · 来ない(こない) · 言って(いって) · 火よう日(か).</li>' +
+    '<li><b>Mondai 2 (viết):</b> 半 · 分 · 空 · 読む · 八時 — chọn sai giữa các chữ nhìn giống nhau.</li></ul>' +
+    '<p style="margin:6px 0 0">Cách học: đọc to câu, đoán cách đọc trước rồi mới bấm. Chữ nào sai thì viết tay 3 lần kèm từ ví dụ.</p>',
+};
+
+// [mã, phần, nguồn ('' = câu mới), câu, [đáp án đúng đầu tiên, ...], nghĩa câu, giải thích, kiểu ('' | 'wide')]
+const Q = [
+  // ===== HÔM NAY: A. Ngữ pháp bạn đã sai =====
+  ['g1','homnay:A','7/2025 · NP câu 1','毎日{まいにち} 私{わたし}は 1時間{いちじかん}＿ さんぽします。',['ぐらい','に','が','ごろ'],'Mỗi ngày tôi đi dạo khoảng 1 tiếng.','Khoảng thời gian (1時間) + ぐらい = khoảng. ごろ chỉ dùng cho mốc giờ (3時ごろ).'],
+  ['g2','homnay:A','7/2025 · NP câu 2','この 電車{でんしゃ}は 10時{じゅうじ}に 花川駅{はなかわえき}＿ 着{つ}きます。',['に','で','が','を'],'Chuyến tàu này đến ga Hanakawa lúc 10 giờ.','着{つ}く: điểm đến dùng に.'],
+  ['g3','homnay:A','7/2025 · NP câu 7','（デパートで）「その ぼうしは いくらですか。」「6,000円{えん}です。」「じゃあ、あの＿は いくらですか。」',['青{あお}いの','青{あお}い','青{あお}かった','青{あお}かったの'],'Vậy cái màu xanh kia bao nhiêu?','ぼうし đã nhắc rồi → thay bằng の: 青いの = cái màu xanh.'],
+  ['g4','homnay:A','7/2025 · NP câu 9','A「暑{あつ}いですね。」B「そうですね。エアコンを＿。」A「あ、おねがいします。」',['つけましょうか','つけないで ください','つけませんでした','つけましたか'],'Để tôi bật điều hòa nhé? – À, nhờ bạn.','A trả lời "おねがいします" → B đề nghị giúp: ～ましょうか.','wide'],
+  ['g5','homnay:A','N5-01 · NP câu 7','あれは びょういんへ＿ バスです。',['行{い}く','行{い}きます','行{い}って','行{い}った'],'Kia là xe buýt đi đến bệnh viện.','Động từ đứng trước danh từ (バス) dùng thể thường: 行く バス.'],
+  ['g6','homnay:A','N5-01 · NP câu 9','そうじを して、へやが＿ なりました。',['きれいに','きれい','きれいと','きれいで'],'Dọn dẹp xong, phòng đã sạch.','Tính từ な + に なる; tính từ い bỏ い + く なる.'],
+  ['g7','homnay:A','N5-01 · NP câu 11','この かんじは 何{なん}＿ 読{よ}みますか。',['と','が','で','か'],'Chữ Hán này đọc là gì?','何と 読む / 何と 言う: と đánh dấu điều được đọc, nói.'],
+  ['g8','homnay:A','N5-01 · NP câu 12','時間{じかん}が すこししか＿。',['ありません','あります','ある','あるじゃない'],'Thời gian chỉ còn một chút.','しか luôn đi với phủ định.'],
+  ['g9','homnay:A','N5-01 · NP câu 13','この 店{みせ}には ようふくも くつ＿ あります。',['も','が','を','に'],'Cửa hàng này có cả quần áo lẫn giày.','AもBも: đã có ようふくも → くつも.'],
+  ['g10','homnay:A','N5-01 · NP câu 15','まどが＿ います。',['あいて','あけて','あける','あく'],'Cửa sổ đang mở.','まど「が」→ tự động từ あく → あいて います (trạng thái).'],
+  ['g11','homnay:A','N5-01 · NP câu 16','田中{たなか}さんは うた＿ じょうずです。',['が','を','と','の'],'Anh Tanaka hát giỏi.','じょうず・すき・ほしい・わかる: dùng が.'],
+  ['g12','homnay:A','7/2026 · NP câu 2','うちから 会社{かいしゃ}まで＿ かかります。',['1時間{いちじかん}','1時間{いちじかん}に','1時間{いちじかん}を','1時間{いちじかん}で'],'Từ nhà đến công ty mất 1 tiếng.','Khoảng thời gian + かかります: không có trợ từ. (1時間に 1回 là mẫu khác: có số lần.)'],
+  ['g13','homnay:A','7/2026 · NP câu 5','私{わたし}は 毎月{まいつき} 1回{いっかい}＿ 2回{にかい} えいがを 見{み}に 行{い}きます。',['か','で','と','も'],'Mỗi tháng tôi đi xem phim 1 hoặc 2 lần.','Số か số = hoặc.'],
+  ['g14','homnay:A','7/2026 · NP câu 6','田中{たなか}「リーさんは いつも＿ 学校{がっこう}に 来{き}て いますか。」リー「じてんしゃですよ。」',['何{なん}で','いつ','だれの','どんな'],'Lee thường đến trường bằng gì? – Bằng xe đạp.','Trả lời là phương tiện → hỏi 何で (bằng gì).'],
+  ['g15','homnay:A','7/2026 · NP câu 7','いろいろな ケーキが あります。＿のを とって ください。',['好{す}きな','好{す}き','好{す}きで','好{す}きだ'],'Có nhiều bánh. Hãy lấy cái bạn thích.','Tính từ な trước の/danh từ phải giữ な: 好きなの.'],
+  ['g16','homnay:A','7/2026 · NP câu 8','今日{きょう}は 雨{あめ}で 寒{さむ}いですが、きのうは とても＿。',['いい天気{てんき}でした','いい天気{てんき}です','いい天気{てんき}じゃ ありません','いい天気{てんき}じゃ ありませんでした'],'Hôm nay mưa lạnh, nhưng hôm qua trời rất đẹp.','が = nhưng → vế sau trái nghĩa; きのう → quá khứ.','wide'],
+
+  // ===== HÔM NAY: B. Câu ★ =====
+  ['s1','homnay:B','7/2025 · NP câu 12','弟{おとうと}は、私{わたし} ＿＿ ＿＿ ★＿ ＿＿ いつも かぶって います。',['ぼうし','が','あげた','を'],'Em trai lúc nào cũng đội cái mũ tôi tặng.','Thứ tự: が → あげた → ぼうし → を. ★ ở ô 3 = ぼうし.'],
+  ['s2','homnay:B','7/2026 · NP câu 10','この ＿＿ ＿＿ ★＿ ＿＿ とき べんりです。',['じょうぶだから','旅行{りょこう}の','かばんは','軽{かる}くて'],'Cái túi này nhẹ và bền nên tiện khi đi du lịch.','Thứ tự: かばんは → 軽くて → じょうぶだから → 旅行の. ★ ô 3 = じょうぶだから.'],
+  ['s3','homnay:B','7/2026 · NP câu 11','私{わたし}より 弟{おとうと} ＿＿ ＿＿ ★＿ ＿＿ じょうずです。',['りょうり','が','の','ほうが'],'Em trai nấu ăn giỏi hơn tôi.','AよりBのほうが. Thứ tự: の → ほうが → りょうり → が. ★ = りょうり.'],
+  ['s4','homnay:B','7/2026 · NP câu 12','＿＿ ＿＿ ★＿ ＿＿ 行{い}きたいです。',['どこ','夏休{なつやす}み','に','か'],'Kỳ nghỉ hè tôi muốn đi đâu đó.','Thứ tự: 夏休み → に → どこ → か. ★ = どこ.'],
+  ['s5','homnay:B','7/2026 · NP câu 13','きのう Sデパートの 中{なか} ＿＿ ＿＿ ★＿ ＿＿ 田中{たなか}さんに 会{あ}いました。',['きっさてん','に','で','ある'],'Hôm qua tôi gặp anh Tanaka ở quán cà phê trong cửa hàng bách hóa S.','Thứ tự: に → ある → きっさてん → で. ★ = きっさてん.'],
+  ['s6','homnay:B','','これは ＿＿ ＿＿ ★＿ ＿＿ です。',['作{つく}った','母{はは}','が','ケーキ'],'Đây là cái bánh mẹ tôi làm.','Thứ tự: 母 → が → 作った → ケーキ. ★ = 作った.'],
+  ['s7','homnay:B','','つくえの ＿＿ ＿＿ ★＿ ＿＿ あります。',['本{ほん}','上{うえ}','に','が'],'Trên bàn có quyển sách.','Thứ tự: 上 → に → 本 → が. ★ = 本.'],
+  ['s8','homnay:B','','わたしは ＿＿ ＿＿ ★＿ ＿＿ のみます。',['あとで','ごはんを','たべた','くすりを'],'Tôi uống thuốc sau khi ăn cơm.','V thể た + あとで = sau khi. Thứ tự: ごはんを → たべた → あとで → くすりを. ★ ô 3 = あとで.'],
+
+  // ===== HÔM NAY: C. Ngữ pháp tương tự =====
+  ['n1','homnay:C','','駅{えき}から 家{いえ}まで あるいて＿ かかります。',['15分{じゅうごふん}ぐらい','15分{じゅうごふん}ぐらいに','15分{じゅうごふん}ごろ','15分{じゅうごふん}を'],'Từ ga về nhà đi bộ mất khoảng 15 phút.','Khoảng thời gian + ぐらい + かかります, không thêm trợ từ.'],
+  ['n2','homnay:C','','1週間{いっしゅうかん}に 2回{にかい}＿ 3回{さんかい} プールで およぎます。',['か','と','も','で'],'Mỗi tuần tôi bơi 2 hoặc 3 lần.','Số か số = hoặc. (1週間に 2回: khoảng thời gian + に + số lần.)'],
+  ['n3','homnay:C','','A「＿ ここまで 来{き}ましたか。」B「タクシーで 来{き}ました。」',['何{なん}で','何{なに}を','どこで','だれと'],'Bạn đến đây bằng gì? – Bằng taxi.','Trả lời phương tiện → 何で.'],
+  ['n4','homnay:C','','A「どの シャツが いいですか。」B「その＿が いいです。」',['しろいの','しろい','しろいな','しろく'],'Cái áo nào được? – Cái màu trắng đó.','Tính từ い + の = cái (màu trắng).'],
+  ['n5','homnay:C','','A「どの かばんに しますか。」B「いちばん＿のに します。」',['じょうぶな','じょうぶ','じょうぶだ','じょうぶに'],'Chọn cái túi nào? – Tôi chọn cái bền nhất.','Tính từ な + な + の.'],
+  ['n6','homnay:C','','きのうは さむかったですが、きょうは＿。',['あたたかいです','さむいです','あたたかかったです','さむくないでした'],'Hôm qua lạnh nhưng hôm nay ấm.','が → trái nghĩa; きょう → hiện tại.'],
+  ['n7','homnay:C','','この へんは 昼{ひる}は にぎやかですが、夜{よる}は＿。',['しずかです','にぎやかです','うるさいです','げんきです'],'Khu này ban ngày nhộn nhịp nhưng ban đêm yên tĩnh.','が → vế sau trái nghĩa với にぎやか.'],
+  ['n8','homnay:C','','もう 12時{じゅうにじ}です＿、まだ ねません。',['が','から','と','で'],'Đã 12 giờ rồi nhưng tôi vẫn chưa ngủ.','Hai vế ngược nhau → が (nhưng).'],
+  ['n9','homnay:C','','あそこで 本{ほん}を＿ 人{ひと}は 田中{たなか}さんです。',['読{よ}んで いる','読{よ}んで','読{よ}みに','読{よ}みながら'],'Người đang đọc sách ở đằng kia là anh Tanaka.','Trước danh từ 人: thể thường 読んで いる.'],
+  ['n10','homnay:C','','だれも いませんが、電気{でんき}が＿ います。',['ついて','つけて','つく','つける'],'Không có ai nhưng đèn đang bật.','でんき「が」 → tự động từ つく → ついて います.'],
+
+  // ===== HÔM NAY: D. Từ vựng điền từ bạn đã sai =====
+  ['v1','homnay:D','7/2025 · TV câu 15','この りょうりは、バターを 20＿ つかいます。',['グラム','メートル','ドル','ユーロ'],'Món này dùng 20 gam bơ.','Bơ đo bằng gam (グラム).'],
+  ['v2','homnay:D','7/2025 · TV câu 16','さいふを わすれましたから、かいものの とき、＿。',['こまりました','まちがえました','おぼえました','しまりました'],'Vì quên ví nên lúc mua sắm tôi đã gặp rắc rối.','こまる = gặp khó khăn, rắc rối.'],
+  ['v3','homnay:D','7/2025 · TV câu 20','「この こうえんは ひろいですね。」と だいたい おなじ いみは？',['この こうえんは おおきいですね','この こうえんは ちいさいですね','この こうえんは きれいですね','この こうえんは しずかですね'],'Công viên này rộng nhỉ.','ひろい (rộng) ≈ おおきい (to).','wide'],
+  ['v4','homnay:D','N5-01 · TV câu 21','もう ねますから＿を けして ください。',['でんき','めがね','はがき','ぼうし'],'Tôi sắp ngủ, hãy tắt đèn.','でんきを けす = tắt đèn.'],
+  ['v5','homnay:D','N5-01 · TV câu 22','ラジオで＿を ききました。',['ニュース','ノート','テーブル','ページ'],'Tôi nghe tin tức trên radio.','Nghe được → ニュース.'],
+  ['v6','homnay:D','N5-01 · TV câu 24','きょうの しけんは＿。ぜんぶ わかった。',['やさしかった','むずかしかった','やすかった','すずしかった'],'Bài thi hôm nay dễ. Tôi hiểu hết.','Hiểu hết → dễ (やさしい).'],
+  ['v7','homnay:D','N5-01 · TV câu 25','あなたの かさは＿ですか。',['どれ','だれ','どなた','どの'],'Ô của bạn là cái nào?','どれ = cái nào. どの cần danh từ sau. だれ = ai.'],
+  ['v8','homnay:D','N5-01 · TV câu 27','えいがは 10じに＿。',['はじまります','おきます','まちます','とまります'],'Phim bắt đầu lúc 10 giờ.','えいがが はじまる = phim bắt đầu.'],
+  ['v9','homnay:D','N5-01 · TV câu 28','よるは＿ なります。うわぎを もって いきましょう。',['さむく','あたたかく','つよく','あおく'],'Buổi tối sẽ lạnh. Mang áo khoác đi.','Mang áo khoác vì lạnh.'],
+  ['v10','homnay:D','N5-01 · TV câu 32','「ヤンさんに じしょを かして もらいます。」と おなじ いみは？',['ヤンさんに じしょを かります','ヤンさんに じしょを かいます','ヤンさんに じしょを かします','ヤンさんに じしょを あげます'],'Được Yan cho mượn từ điển.','かして もらう = かりる (mình mượn).','wide'],
+  ['v11','homnay:D','N5-01 · TV câu 34','「ちちは としょかんに つとめて います。」と おなじ いみは？',['ちちは としょかんで はたらいて います','ちちは としょかんで べんきょうして います','ちちは としょかんで まって います','ちちは としょかんで ねて います'],'Bố tôi làm việc ở thư viện.','つとめる = làm việc (cho nơi nào) = はたらく.','wide'],
+  ['v12','homnay:D','12/2025 · TV câu 14','コートの＿の なかに てぶくろが あります。',['ポケット','スカート','ズボン','ネクタイ'],'Trong túi áo khoác có găng tay.','Bên trong áo khoác → túi (ポケット).'],
+  ['v13','homnay:D','12/2025 · TV câu 16','つぎの バスていで バスを＿。',['おりましょう','はしりましょう','とまりましょう','まがりましょう'],'Xuống xe buýt ở trạm tới nhé.','バスを おりる = xuống xe.'],
+  ['v14','homnay:D','12/2025 · TV câu 17','きのうは しゅくだいが たくさん ありましたから、＿でした。',['たいへん','べんり','かんたん','ぜんぶ'],'Hôm qua nhiều bài tập nên vất vả.','Nhiều bài tập → たいへん (vất vả).'],
+  ['v15','homnay:D','12/2025 · TV câu 18','こうちゃを 2＿ おねがいします。',['はい','だい','さつ','ばん'],'Cho tôi 2 cốc hồng trà.','Đếm cốc/ly: はい (にはい). さつ: sách; だい: máy, xe.'],
+  ['v16','homnay:D','12/2025 · TV câu 21','「わたしは いま えきの そばに います。」と おなじ いみは？',['わたしは いま えきの ちかくに います','わたしは いま えきの なかに います','わたしは いま えきの そとに います','わたしは いま えきの まえに います'],'Tôi đang ở gần ga.','そば = ちかく (gần).','wide'],
+  ['v17','homnay:D','7/2026 · TV câu 13','この シャツは きたないですから、＿します。',['せんたく','そうじ','べんきょう','りょうり'],'Áo này bẩn nên tôi giặt.','Áo bẩn → せんたく (giặt).'],
+  ['v18','homnay:D','7/2026 · TV câu 15','＿ですから、この 木{き}に のぼらないで ください。',['あぶない','せまい','つめたい','とおい'],'Nguy hiểm nên đừng trèo cây này.','Đừng trèo vì nguy hiểm (あぶない).'],
+  ['v19','homnay:D','7/2026 · TV câu 16','あしが いたいですから、＿ あるきます。',['ゆっくり','ちょうど','いろいろ','いっぱい'],'Đau chân nên tôi đi chậm.','ゆっくり = chậm rãi.'],
+  ['v20','homnay:D','7/2026 · TV câu 17','きのうの よる、つよい＿が ふきました。',['かぜ','くもり','あめ','そら'],'Tối qua gió thổi mạnh.','かぜが ふく (gió thổi); あめが ふる (mưa rơi).'],
+
+  // ===== NGÀY MAI: A. Đọc kanji bạn đã sai =====
+  ['k1','ngaymai:A','7/2025 · TV câu 2','はやしさんも [[飲んで]] ください。',['のんで','ならんで','えらんで','やすんで'],'Anh Hayashi cũng uống đi.','飲む(のむ) = uống.'],
+  ['k2','ngaymai:A','7/2025 · TV câu 4','[[天気]]が いいですね。',['てんき','げんき','でんき','けんき'],'Trời đẹp nhỉ.','天気(てんき) thời tiết; 元気(げんき) khỏe; 電気(でんき) điện.'],
+  ['k3','ngaymai:A','N5-01 · TV câu 4','この [[車]]は さとうさんのです。',['くるま','しゃ','ほん','きしゃ'],'Xe này của anh Satou.','車 đứng một mình: くるま. しゃ trong 電車(でんしゃ).'],
+  ['k4','ngaymai:A','N5-01 · TV câu 5','[[火ようび]]に びょういんへ いきました。',['かようび','げつようび','どようび','もくようび'],'Thứ Ba tôi đã đi bệnh viện.','月火水木金土日: げつ・か・すい・もく・きん・ど・にち.'],
+  ['k5','ngaymai:A','N5-01 · TV câu 7','まちの [[南]]がわに やまが あります。',['みなみ','ひがし','にし','きた'],'Phía nam thành phố có núi.','東 ひがし · 西 にし · 南 みなみ · 北 きた.'],
+  ['k6','ngaymai:A','N5-01 · TV câu 10','ひとりずつ [[言って]] ください。',['いって','とって','うたって','たって'],'Hãy nói từng người một.','言う(いう) → いって.'],
+  ['k7','ngaymai:A','N5-01 · TV câu 12','あたらしい テレビは とても [[安かった]]です。',['やすかった','たかかった','わるかった','よかった'],'TV mới rẻ lắm.','安い(やすい) rẻ; 高い(たかい) đắt.'],
+  ['k8','ngaymai:A','12/2025 · TV câu 1','きのうから [[目]]が いたいです。',['め','みみ','あたま','おなか'],'Từ hôm qua tôi đau mắt.','目(め) mắt; 耳(みみ) tai.'],
+  ['k9','ngaymai:A','12/2025 · TV câu 2','わたしは [[英語]]が すきです。',['えいご','えいが','えご','えが'],'Tôi thích tiếng Anh.','英語(えいご); えいが = 映画 (phim).'],
+  ['k10','ngaymai:A','12/2025 · TV câu 5','あぶないですから、こちらに [[来ないで]] ください。',['こないで','きないで','おかないで','おさないで'],'Nguy hiểm, đừng đến đây.','来る: くる · きます · こない.'],
+  ['k11','ngaymai:A','7/2026 · TV câu 5','ここから [[入りましょう]]。',['はいりましょう','あがりましょう','かえりましょう','はしりましょう'],'Hãy vào từ đây.','入る(はいる) vào; 走る(はしる) chạy.'],
+  ['k12','ngaymai:A','7/2026 · TV câu 6','きょうかしょは [[左]]に おきます。',['ひだり','みぎ','よこ','となり'],'Sách giáo khoa đặt bên trái.','左(ひだり) trái; 右(みぎ) phải.'],
+  ['k13','ngaymai:A','7/2026 · TV câu 7','わたしは [[毎月]] かみを きります。',['まいつき','めいつき','まいがつ','めいがつ'],'Tôi cắt tóc mỗi tháng.','毎 luôn đọc まい: 毎日・毎朝・毎月(まいつき).'],
+
+  // ===== NGÀY MAI: B. Viết kanji bạn đã sai =====
+  ['w1','ngaymai:B','N5-01 · TV câu 16','6じ [[はん]]に おきました。',['半','木','十','来'],'Tôi dậy lúc 6 rưỡi.','半(はん) = rưỡi, một nửa.'],
+  ['w2','ngaymai:B','N5-01 · TV câu 17','えきまで あるいて なん[[ぷん]]ぐらいですか。',['分','文','何','時'],'Đi bộ đến ga mất khoảng mấy phút?','分(ふん/ぷん) phút; 時(じ) giờ.'],
+  ['w3','ngaymai:B','N5-01 · TV câu 19','きょうは [[そら]]が とても きれいです。',['空','京','室','字'],'Hôm nay bầu trời rất đẹp.','空(そら) bầu trời; 室 phòng.'],
+  ['w4','ngaymai:B','N5-01 · TV câu 20','この じは なんと [[よみますか]]。',['読みますか','話みますか','語みますか','言みますか'],'Chữ này đọc là gì?','読む(よむ) đọc.'],
+  ['w5','ngaymai:B','7/2026 · TV câu 10','[[はちじ]]に バスが きます。',['八時','七時','八分','七分'],'Xe buýt đến lúc 8 giờ.','じ = 時; ふん = 分.'],
+
+  // ===== NGÀY MAI: C. Đọc kanji tương tự =====
+  ['r1','ngaymai:C','','その かどを [[右]]に まがって ください。',['みぎ','ひだり','にし','きた'],'Rẽ phải ở góc đó.','右(みぎ) phải.'],
+  ['r2','ngaymai:C','','[[北]]の ほうへ いきます。',['きた','みなみ','ひがし','にし'],'Đi về hướng bắc.','北(きた) bắc.'],
+  ['r3','ngaymai:C','','[[東口]]で まって います。',['ひがしぐち','にしぐち','みなみぐち','きたぐち'],'Tôi đợi ở cửa đông.','東(ひがし) + 口(ぐち).'],
+  ['r4','ngaymai:C','','[[毎朝]] パンを たべます。',['まいあさ','まいにち','めいあさ','まいばん'],'Sáng nào tôi cũng ăn bánh mì.','毎朝(まいあさ).'],
+  ['r5','ngaymai:C','','ともだちが うちに [[来ました]]。',['きました','くました','こました','らいました'],'Bạn tôi đã đến nhà.','来ます(きます).'],
+  ['r6','ngaymai:C','','[[来年]] にほんへ いきます。',['らいねん','らいげつ','くねん','きねん'],'Năm sau tôi đi Nhật.','来年(らいねん); 来月(らいげつ).'],
+  ['r7','ngaymai:C','','[[耳]]が いたいです。',['みみ','め','くち','て'],'Tôi đau tai.','耳(みみ) tai.'],
+  ['r8','ngaymai:C','','[[外]]で あそびましょう。',['そと','なか','うえ','した'],'Ra ngoài chơi nhé.','外(そと) bên ngoài; 中(なか) trong.'],
+  ['r9','ngaymai:C','','こうえんを [[走って]] います。',['はしって','はいって','かえって','まって'],'Đang chạy trong công viên.','走る(はしる) chạy.'],
+  ['r10','ngaymai:C','','[[四時]]に かえります。',['よじ','しじ','よんじ','よっじ'],'Tôi về lúc 4 giờ.','4 giờ đọc よじ.'],
+  ['r11','ngaymai:C','','[[九時]]から べんきょうします。',['くじ','きゅうじ','くうじ','ここのじ'],'Tôi học từ 9 giờ.','9 giờ đọc くじ.'],
+  ['r12','ngaymai:C','','これは [[六百円]]です。',['ろっぴゃくえん','ろくひゃくえん','ろっひゃくえん','ろくびゃくえん'],'Cái này 600 yên.','600 = ろっぴゃく (300 さんびゃく, 800 はっぴゃく).'],
+  ['r13','ngaymai:C','','この ほんは [[三千円]]です。',['さんぜんえん','さんせんえん','みせんえん','さんぜんいえん'],'Cuốn sách này 3000 yên.','3000 = さんぜん.'],
+  ['r14','ngaymai:C','','あの [[高い]] たてものは ホテルです。',['たかい','やすい','ひくい','ながい'],'Tòa nhà cao kia là khách sạn.','高い(たかい) cao, đắt.'],
+  ['r15','ngaymai:C','','[[雨]]が ふって います。',['あめ','ゆき','かぜ','そら'],'Trời đang mưa.','雨(あめ) mưa.'],
+  ['r16','ngaymai:C','','もう すこし ゆっくり [[話して]] ください。',['はなして','はなしで','わして','はなって'],'Hãy nói chậm hơn một chút.','話す(はなす) → はなして.'],
+  ['r17','ngaymai:C','','[[午前]] 10時に あいましょう。',['ごぜん','ごご','ごまえ','ござん'],'Gặp nhau lúc 10 giờ sáng nhé.','午前(ごぜん) buổi sáng; 午後(ごご) buổi chiều.'],
+  ['r18','ngaymai:C','','[[半分]] たべました。',['はんぶん','はんふん','はんぷん','なかぶん'],'Tôi đã ăn một nửa.','半分(はんぶん).'],
+
+  // ===== NGÀY MAI: D. Viết kanji tương tự =====
+  ['x1','ngaymai:D','','[[みぎ]]の ドアから はいって ください。',['右','左','石','友'],'Hãy vào từ cửa bên phải.','右 phải (nét đầu ngắn, dưới là 口); 左 trái (dưới là 工).'],
+  ['x2','ngaymai:D','','[[ひだり]]てで かきます。',['左','右','在','友'],'Tôi viết bằng tay trái.','左 có 工 ở dưới.'],
+  ['x3','ngaymai:D','','[[みなみ]]ぐちで あいましょう。',['南','北','東','西'],'Gặp nhau ở cửa nam nhé.','南 みなみ.'],
+  ['x4','ngaymai:D','','にほんごで なんと [[いいますか]]。',['言いますか','話いますか','語いますか','読いますか'],'Tiếng Nhật nói là gì?','言う(いう) nói.'],
+  ['x5','ngaymai:D','','この みせの パンは [[やすい]]です。',['安い','高い','新い','古い'],'Bánh mì tiệm này rẻ.','安い(やすい) rẻ.'],
+  ['x6','ngaymai:D','','[[くるま]]で いきます。',['車','東','事','申'],'Tôi đi bằng ô tô.','車 くるま.'],
+  ['x7','ngaymai:D','','[[め]]が わるいです。',['目','耳','口','日'],'Mắt tôi kém.','目 có 2 nét ngang bên trong; 日 chỉ có 1.'],
+  ['x8','ngaymai:D','','3じ[[はん]]に かえります。',['半','羊','午','牛'],'Tôi về lúc 3 giờ rưỡi.','半 はん.'],
+  ['x9','ngaymai:D','','[[ごご]]は ひまです。',['午後','牛後','午前','干後'],'Buổi chiều tôi rảnh.','午後(ごご); 午 không có nét nhô lên như 牛.'],
+  ['x10','ngaymai:D','','[[まいつき]] びょういんへ いきます。',['毎月','毎日','母月','海月'],'Mỗi tháng tôi đi bệnh viện.','毎月(まいつき).'],
+  ['x11','ngaymai:D','','へやに [[はいって]] ください。',['入って','人って','八って','込って'],'Hãy vào phòng.','入 nét phải đè lên nét trái; 人 ngược lại.'],
+  ['x12','ngaymai:D','','[[えいご]]の じゅぎょう',['英語','英話','映語','央語'],'Giờ học tiếng Anh.','英語(えいご).'],
+  ['x13','ngaymai:D','','きょうは [[てんき]]が わるいです。',['天気','元気','電気','天汽'],'Hôm nay thời tiết xấu.','天気(てんき).'],
+  ['x14','ngaymai:D','','バスは [[ななふん]]に きます。',['七分','七時','八分','七半'],'Xe buýt đến lúc 7 phút.','ふん = 分.'],
+  ['x15','ngaymai:D','','[[あめ]]が ふって います。',['雨','電','雲','両'],'Trời đang mưa.','雨 あめ.'],
+];
+
+const SECS = {
+  'homnay:A': ['A. Ngữ pháp bạn đã sai (16 câu)', 'Y như đề thật. Đọc kỹ vế còn lại của câu để tìm manh mối.'],
+  'homnay:B': ['B. Câu ★ (8 câu)', 'Viết thứ tự 4 ô ra nháp trước, đếm ★ ở ô thứ mấy, rồi mới chọn.'],
+  'homnay:C': ['C. Ngữ pháp tương tự (10 câu)', 'Cùng điểm ngữ pháp, câu mới.'],
+  'homnay:D': ['D. Từ vựng điền từ bạn đã sai (20 câu)', 'Đọc vế "vì…" trước rồi chọn từ hợp nghĩa.'],
+  'ngaymai:A': ['A. Đọc kanji bạn đã sai (13 câu)', 'Giống Mondai 1: phần gạch chân không có furigana. Đọc to, đoán trước rồi bấm.'],
+  'ngaymai:B': ['B. Viết kanji bạn đã sai (5 câu)', 'Giống Mondai 2: chọn chữ Hán đúng cho phần gạch chân.'],
+  'ngaymai:C': ['C. Đọc kanji tương tự (18 câu)', 'Các chữ hay ra cùng nhóm với chữ bạn sai.'],
+  'ngaymai:D': ['D. Viết kanji tương tự (15 câu)', 'Phân biệt chữ nhìn giống nhau.'],
+};
+
+// ---- trạng thái (chỉ lưu trong trình duyệt này) ----
+const KEY = 'n5-quiz-loi-sai';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+// store[id] = true (lần gần nhất đúng) | false (lần gần nhất sai)
+
+let day = (location.hash === '#ngay-mai') ? 'ngaymai' : 'homnay';
+let onlyWrong = false;
+let session = {};
+
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function build() {
+  session = {};
+  document.querySelectorAll('.day').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === day)));
+  document.getElementById('sum').innerHTML = SUM[day];
+  const html = [];
+  Object.keys(SECS).filter((s) => s.startsWith(day + ':')).forEach((sec) => {
+    let items = Q.filter((q) => q[1] === sec);
+    if (onlyWrong) items = items.filter((q) => store[q[0]] === false);
+    html.push('<h2>' + SECS[sec][0] + '</h2><p class="secnote">' + SECS[sec][1] + '</p>');
+    if (!items.length) { html.push('<p class="empty">' + (onlyWrong ? 'Không còn câu sai ở phần này.' : '') + '</p>'); return; }
+    items.forEach((q) => {
+      const opts = shuffle(q[4].map((o, k) => [o, k === 0]));
+      html.push('<section class="q" data-id="' + q[0] + '"><div class="tag">' +
+        (q[2] ? '<span class="src">Bạn đã sai · ' + q[2] + '</span>' : '<span class="new">Câu tương tự</span>') +
+        (store[q[0]] === true ? '<span>· lần trước: đúng</span>' : store[q[0]] === false ? '<span>· lần trước: sai</span>' : '') +
+        '</div><p class="stem" lang="ja">' + R(q[3]) + '</p><div class="opts' + (q[7] === 'wide' ? ' wide' : '') + '">' +
+        opts.map((o, k) => '<button class="opt" data-ok="' + (o[1] ? 1 : 0) + '" lang="ja"><b>' + (k + 1) + '</b>' + R(o[0]) + '</button>').join('') +
+        '</div><div class="fb"><b class="res"></b> ' + R(q[6]) + '<span class="tr">' + q[5] + '</span></div></section>');
+    });
+  });
+  document.getElementById('quiz').innerHTML = html.join('');
+  score();
+}
+function score() {
+  const total = document.querySelectorAll('#quiz .q').length;
+  const done = Object.keys(session).length, ok = Object.values(session).filter(Boolean).length;
+  const wrongLeft = Q.filter((q) => q[1].startsWith(day + ':') && store[q[0]] === false).length;
+  document.getElementById('score').textContent = 'Đã làm ' + done + '/' + total + ' · đúng ' + ok + ' · còn ' + wrongLeft + ' câu đang sai';
+}
+document.getElementById('quiz').addEventListener('click', (e) => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  const sec = b.closest('.q'); if (sec.classList.contains('done')) return;
+  const good = b.dataset.ok === '1';
+  sec.classList.add('done');
+  sec.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('good'); });
+  if (!good) b.classList.add('wrong');
+  const fb = sec.querySelector('.fb');
+  fb.classList.toggle('bad', !good);
+  fb.querySelector('.res').textContent = good ? 'Đúng.' : 'Chưa đúng.';
+  session[sec.dataset.id] = good;
+  store[sec.dataset.id] = good; save();
+  score();
+});
+document.getElementById('days').addEventListener('click', (e) => {
+  const b = e.target.closest('.day'); if (!b) return;
+  day = b.dataset.day;
+  try { history.replaceState(null, '', day === 'ngaymai' ? '#ngay-mai' : '#hom-nay'); } catch (err) {}
+  build(); window.scrollTo(0, 0);
+});
+document.getElementById('onlyWrong').addEventListener('click', (e) => {
+  onlyWrong = !onlyWrong; e.currentTarget.setAttribute('aria-pressed', String(onlyWrong)); build();
+});
+document.getElementById('reset').addEventListener('click', () => { build(); window.scrollTo(0, 0); });
+document.getElementById('tFuri').addEventListener('click', (e) => {
+  const b = e.currentTarget, p = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', String(p)); document.body.classList.toggle('nofuri', !p);
+});
+window.addEventListener('hashchange', () => { day = location.hash === '#ngay-mai' ? 'ngaymai' : 'homnay'; build(); });
+build();
+</script>
+</body>
+</html>
