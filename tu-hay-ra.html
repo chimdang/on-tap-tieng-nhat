@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ hay ra N5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f5; --card:#ffffff; --ink:#1d2b22; --muted:#5d6b62; --line:#dde5df;
+  --accent:#2f8f5b; --accent-soft:#e3f3ea; --rt:#2f8f5b;
+  --bad:#c0392b; --bad-soft:#fbe9e7; --warn-soft:#fff6dd;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+    --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+    --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+  --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+  --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+a{color:var(--accent)}
+h1{font-size:1.4rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:34px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 12px}
+.note{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav.toc a,.chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.plan li{margin:4px 0}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.tablewrap{overflow-x:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap;font-weight:700;color:var(--accent)}
+td .jp{font-size:1.02rem}
+.weak{color:var(--bad);font-weight:600}
+.yr{color:var(--muted);font-size:.82rem}
+.trap{display:grid;grid-template-columns:1fr;gap:8px}
+.trap .card{margin:0}
+.trap b{display:block;margin-bottom:2px}
+.ok{color:var(--accent);font-weight:700}
+.no{color:var(--bad);text-decoration:line-through}
+/* danh sách từ */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}
+.w{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.w .t{font-family:"Noto Sans JP",sans-serif;font-size:1.15rem;font-weight:500}
+.w .r{font-family:"Noto Sans JP",sans-serif;color:var(--rt);font-size:.9rem}
+.w .m{font-size:.88rem;color:var(--muted)}
+body.hidemean .w .m, body.hidemean .w .r{visibility:hidden}
+body.hidemean .w.show .m, body.hidemean .w.show .r{visibility:visible}
+.w{cursor:pointer}
+/* quiz */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.score{font-weight:600}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.q .tag{font-size:.8rem;color:var(--muted)}
+.stem{font-family:"Noto Sans JP",sans-serif;font-size:1.25rem;line-height:2.1;margin:2px 0 6px}
+.stem u{text-decoration-thickness:2px;text-underline-offset:5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font-family:"Noto Sans JP",sans-serif;font-size:1.08rem;line-height:1.9;text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;min-width:0}
+.opt b{display:inline-block;width:1.5em;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-size:.9rem}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{display:none;margin-top:8px;border-left:3px solid var(--accent);padding:3px 0 3px 10px;font-size:.93rem}
+.fb.bad{border-color:var(--bad)}
+.q.done .fb{display:block}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.stem{font-size:1.12rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 6px"><a href="./">← Về trang ôn tiếng Nhật</a> · <a href="quiz-loi-sai.html">Quiz lỗi sai của bạn</a></p>
+  <h1>Từ và dạng đề hay ra · 8 đề JLPT N5 thật</h1>
+  <p class="sub">Tổng hợp từ 8 đề trong thư mục Drive "N5_ĐỀ CÁC NĂM": 2010, 7/2013, 2018, 12/2021, 7/2024, 7/2025, 12/2025, 7/2026. Chữ <span class="weak">đỏ</span> là chỗ bạn từng làm sai.</p>
+
+  <nav class="toc">
+    <a href="#ke-hoach">Tối nay học gì</a>
+    <a href="#kanji">1. Kanji đã ra</a>
+    <a href="#bay">2. Bẫy Mondai 1–2</a>
+    <a href="#mondai3">3. Mondai 3</a>
+    <a href="#mondai4">4. Mondai 4</a>
+    <a href="#tu">5. Từ ra nhiều đề</a>
+    <a href="#quiz">6. Quiz 82 câu thật</a>
+  </nav>
+
+  <h2 id="ke-hoach">Tối nay học gì (khoảng 3 tiếng)</h2>
+  <div class="card plan"><ol>
+    <li><b>45 phút · Phần 1 + 2:</b> đọc bảng kanji đã ra theo chủ đề, che cách đọc rồi tự đọc to. Chú ý các nhóm ra gần như đề nào cũng có: <b>số đếm/giờ/tiền</b>, <b>vị trí/phương hướng</b>, <b>tính từ</b>, <b>来る các dạng</b>.</li>
+    <li><b>45 phút · Phần 6 (quiz):</b> làm 82 câu Mondai 1–2 lấy nguyên từ 5 đề cũ. Câu sai thì bấm "Chỉ làm câu còn sai" làm lại.</li>
+    <li><b>30 phút · Phần 3 + 4:</b> học các cụm hay ra ở Mondai 3 (từ đếm, thời tiết, bật/tắt, mặc/cởi) và các cặp câu đồng nghĩa Mondai 4.</li>
+    <li><b>30 phút · Phần 5:</b> lướt các từ ra trong 7–8 đề, bật "Ẩn nghĩa" để tự kiểm tra.</li>
+    <li><b>30 phút · <a href="quiz-loi-sai.html#ngay-mai">Quiz lỗi sai, phần Kanji</a></b>: làm lại các chữ bạn từng sai.</li>
+  </ol>
+  <p class="note" style="margin:6px 0 0">Thi sáng Chủ nhật. Nếu thức khuya tối nay, nhớ ngủ bù trưa thứ 7 và <b>ngủ trước 22:00 tối thứ 7</b> để não nhớ bài.</p></div>
+
+  <h2 id="kanji">1. Kanji đã ra trong Mondai 1–2 (đọc và viết)</h2>
+  <p class="note">Mondai 1 cho chữ Hán, chọn cách đọc. Mondai 2 cho hiragana, chọn chữ Hán. Bảng xếp theo số đề có nhóm đó.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Nhóm</th><th>Số đề</th><th>Từ đã ra (năm)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Số đếm, giờ, tiền, tháng</b></td><td class="n">8/8</td><td class="jp">六本(ろっぽん) 円 <span class="yr">2010</span> · 八百円(はっぴゃくえん) 四時(よじ) 何人(なんにん) 三つ(みっつ) <span class="yr">2013</span> · 百人(ひゃくにん) 三つ <span class="yr">2018</span> · 百人 五分(ごふん) <span class="yr">2021</span> · 九月(くがつ) <span class="yr">2024</span> · 四月(しがつ) 六千円 <span class="yr">7/2025</span> · 午後(ごご) <span class="yr">12/2025</span> · <span class="weak">八時</span> <span class="weak">毎月(まいつき)</span> <span class="yr">2026</span></td></tr>
+      <tr><td><b>Tính từ</b></td><td class="n">7/8</td><td class="jp">多い 安い <span class="yr">2010</span> · 大きい <span class="yr">2013</span> · 小さい(ちいさい) 高い <span class="yr">2018</span> · 少ない(すくない) 安い <span class="yr">2021</span> · 古い <span class="yr">7/2025</span> · 高い 多い 新しい <span class="yr">12/2025</span> · 古い <span class="yr">2026</span> · (N5-01: <span class="weak">安かった</span>)</td></tr>
+      <tr><td><b>Vị trí, phương hướng</b></td><td class="n">6/8</td><td class="jp">後(あと) 外(そと) <span class="yr">2010</span> · 上(うえ) <span class="weak">南がわ(みなみ)</span> <span class="yr">2013</span> · 中(なか) 間(あいだ) <span class="yr">2018</span> · 北がわ(きた) <span class="yr">2024</span> · 前(まえ) 北口 <span class="yr">7/2025</span> · <span class="weak">左(ひだり)</span> 間 <span class="yr">2026</span></td></tr>
+      <tr><td><b>Thiên nhiên</b></td><td class="n">5/8</td><td class="jp">山 <span class="yr">2010</span> · 雨(あめ) <span class="weak">空(そら)</span> 魚(さかな) 川 <span class="yr">2018</span> · 空 <span class="yr">2024</span> · 花 <span class="yr">7/2025</span> · 空 <span class="yr">12/2025</span> · 川(かわ) 魚 <span class="yr">2026</span></td></tr>
+      <tr><td><b>来る các dạng</b></td><td class="n">5/8</td><td class="jp">来ませんか <span class="yr">2010</span> · 来年(らいねん) <span class="yr">2013</span> · 来月(らいげつ) <span class="yr">2018</span> · 来なかった(こなかった) <span class="yr">2024</span> · <span class="weak">来ないで(こないで)</span> <span class="yr">12/2025</span></td></tr>
+      <tr><td><b>天気 (てんき)</b></td><td class="n">4/8</td><td class="jp"><span class="weak">天気</span> <span class="yr">2013 · 2018 · 2024 · 7/2025</span> — bẫy: でんき / げんき / けんき</td></tr>
+      <tr><td><b>Thứ trong tuần</b></td><td class="n">4/8</td><td class="jp">土よう日(ど) <span class="yr">2013</span> · <span class="weak">火よう日(か)</span> <span class="yr">2018 · 2021</span> · 木よう日(もく) <span class="yr">12/2025</span></td></tr>
+      <tr><td><b>Trường học</b></td><td class="n">4/8</td><td class="jp">学校(がっこう) <span class="yr">2010 · 2018</span> · 学生 <span class="yr">2024</span> · 先生 <span class="yr">2026</span></td></tr>
+      <tr><td><b>Ăn, uống</b></td><td class="n">4/8</td><td class="jp"><span class="weak">飲みました/飲んで</span> <span class="yr">2010 · 7/2025</span> · 食べます <span class="yr">2013 · 2026</span></td></tr>
+      <tr><td><b>話 (はなす/はなし)</b></td><td class="n">3/8</td><td class="jp">話しました <span class="yr">2013</span> · 話して <span class="yr">2021</span> · 話(はなし) <span class="yr">2024</span></td></tr>
+      <tr><td><b>新聞 (しんぶん)</b></td><td class="n">3/8</td><td class="jp">新聞 <span class="yr">2010 · 2013 · 7/2025</span> — bẫy: しんむん / 親聞 / 新問</td></tr>
+      <tr><td><b>立つ (たつ)</b></td><td class="n">3/8</td><td class="jp">立って <span class="yr">2021 · 2024 · 7/2025</span> — bẫy: 位って</td></tr>
+      <tr><td><b>店 (みせ)</b></td><td class="n">3/8</td><td class="jp">店 <span class="yr">2013 · 2024 · 7/2025</span></td></tr>
+      <tr><td><b>Gia đình</b></td><td class="n">3/8</td><td class="jp">父(ちち) 女の子 友だち <span class="yr">2013</span> · お父さん(おとうさん) <span class="yr">2021 · 12/2025</span></td></tr>
+      <tr><td><b>Cơ thể</b></td><td class="n">3/8</td><td class="jp"><span class="weak">目(め)</span> <span class="yr">2013 · 12/2025</span> · 手(て) <span class="yr">2021</span></td></tr>
+      <tr><td><b>会 (あう/かいしゃ)</b></td><td class="n">3/8</td><td class="jp">会いました <span class="yr">2010</span> · 会社 <span class="yr">2018 · 2026</span></td></tr>
+      <tr><td><b>Ra 2 đề</b></td><td class="n">2/8</td><td class="jp">出て(でて) <span class="yr">2013 · 2021</span> · <span class="weak">半分(はんぶん)</span> <span class="yr">2010 · 2018</span> · <span class="weak">言って/言わないで</span> <span class="yr">2010 · 2018</span> · <span class="weak">読んで</span> <span class="yr">2024 · 12/2025</span> · 国/外国 <span class="yr">2021 · 2024</span></td></tr>
+      <tr><td><b>Katakana</b></td><td class="n">3/8</td><td class="jp">シャワー <span class="yr">2010</span> · タクシー <span class="yr">2013</span> · ワイシャツ <span class="yr">2018</span> — bẫy: シ/ツ, ソ/ン, ウ/ワ</td></tr>
+      <tr><td><b>1 lần</b></td><td class="n">1/8</td><td class="jp">先週 同じ 車 <span class="yr">2010</span> · 電車 <span class="yr">2021</span> · 下りて <span class="yr">2024</span> · 生まれました <span class="yr">7/2025</span> · <span class="weak">英語</span> 電話 <span class="yr">12/2025</span> · 買って <span class="weak">入りましょう</span> <span class="yr">2026</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="bay">2. Bẫy hay gặp ở Mondai 1–2</h2>
+  <p class="note">Theo file "Mẹo thi JLPT N5" của trường, ví dụ lấy từ chính các đề trên.</p>
+  <div class="trap">
+    <div class="card"><b>Trường âm (dài/ngắn)</b><span class="jp"><span class="ok">せんしゅう</span> <span class="no">せんしゅ</span> (先週 2010) · <span class="ok">がっこう</span> <span class="no">がこお</span> (学校) · <span class="ok">ごご</span> <span class="no">ごうご</span> (午後)</span></div>
+    <div class="card"><b>Âm đục ゛ ゜</b><span class="jp"><span class="ok">はんぶん</span> <span class="no">はんふん</span> (半分) · <span class="ok">ろっぽん</span> <span class="no">ろくぼん</span> (六本) · <span class="ok">はっぴゃく</span> <span class="no">はっひゃく</span> (八百) · <span class="ok">ひゃくにん</span> <span class="no">びゃくにん</span> (百人)</span></div>
+    <div class="card"><b>Âm gần giống</b><span class="jp"><span class="ok">てんき</span> <span class="no">でんき げんき けんき</span> (天気) · <span class="ok">すくない</span> <span class="no">すこない</span> (少ない) · <span class="ok">ちいさい</span> <span class="no">しいさい</span> (小さい)</span></div>
+    <div class="card"><b>Thừa/thiếu ん, っ</b><span class="jp"><span class="ok">よじ</span> <span class="no">よんじ</span> (四時) · <span class="ok">しんぶん</span> <span class="no">しぶん</span> (新聞) · <span class="ok">がっこう</span> <span class="no">がこう</span> (学校)</span></div>
+    <div class="card"><b>Số đếm đặc biệt</b><span class="jp"><span class="ok">くじ</span> (九時) · <span class="ok">くがつ</span> (九月) · <span class="ok">しがつ</span> (四月) · <span class="ok">よじ</span> (四時) · <span class="ok">みっつ</span> <span class="no">さんつ</span> (三つ) · <span class="ok">いつつ</span> (五つ) · <span class="ok">ろっぽん</span> (六本)</span></div>
+    <div class="card"><b>Nhầm với từ khác cùng ngữ cảnh</b><span class="jp">山 → <span class="ok">やま</span> <span class="no">かわ うみ</span> · 南 → <span class="ok">みなみ</span> <span class="no">ひがし きた にし</span> · 目 → <span class="ok">め</span> <span class="no">みみ</span> · 左 → <span class="ok">ひだり</span> <span class="no">よこ</span></span></div>
+    <div class="card"><b>Mondai 2: chữ nhìn giống nhau</b><span class="jp"><span class="ok">新聞</span> <span class="no">親聞 新問</span> · <span class="ok">学校</span> <span class="no">宇校 学枚</span> · <span class="ok">半分</span> <span class="no">羊分</span> · <span class="ok">立って</span> <span class="no">位って</span> · <span class="ok">天気</span> <span class="no">天汽 矢気</span> · <span class="ok">会社</span> <span class="no">公社</span> · <span class="ok">電車</span> <span class="no">雷車</span></span></div>
+    <div class="card"><b>Mondai 2: động từ ghép sai chữ</b><span class="jp"><span class="ok">飲みました</span> <span class="no">食みました</span> · <span class="ok">言わないで</span> <span class="no">行わないで</span> · <span class="ok">話して</span> <span class="no">語して 読して</span> · <span class="ok">下りて</span> <span class="no">上りて</span> · <span class="ok">来ませんか</span> <span class="no">木ませんか</span></span></div>
+  </div>
+
+  <h2 id="mondai3">3. Mondai 3 (điền từ): chủ đề hay ra</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Chủ đề</th><th>Số đề</th><th>Câu đã ra</th></tr></thead>
+    <tbody>
+      <tr><td><b>Từ đếm, đơn vị</b></td><td class="n">6/8</td><td class="jp">500<b>メートル</b> およぐ · りんごが <b>よっつ</b> <span class="yr">2010</span> · えんぴつ 4<b>ほん</b> <span class="yr">2013</span> · アパートの 2<b>かい</b> <span class="yr">2018</span> · チケット 2<b>まい</b> · 12<b>さい</b> <span class="yr">2024</span> · バター 20<b>グラム</b> · ざっし 2<b>さつ</b> <span class="yr">7/2025</span> · <span class="weak">こうちゃ 2<b>はい</b></span> <span class="yr">12/2025</span><br><span class="note">ほん: vật dài · まい: vật mỏng · さつ: sách · だい: máy, xe · はい: cốc · かい: tầng · さい: tuổi · ひき: con vật</span></td></tr>
+      <tr><td><b>Thời tiết</b></td><td class="n">4/8</td><td class="jp"><b>ゆき</b>が ふる <span class="yr">2010 · 2013</span> · かぜが <b>つよい</b> <span class="yr">2013</span> · かぜが <b>ふく</b> <span class="yr">2018 · <span class="weak">2026</span></span><br><span class="note">あめ/ゆき が ふる (rơi) · かぜ が ふく (thổi)</span></td></tr>
+      <tr><td><b>Bật, tắt, mở, đóng</b></td><td class="n">4/8</td><td class="jp">テレビを <b>けす</b> <span class="yr">2010</span> · ストーブを つける, まどを <b>しめる</b> <span class="yr">2013</span> · まどを <b>あける</b> <span class="yr">2018 · 2021</span> · (N5-01: <span class="weak">でんきを けす</span>)</td></tr>
+      <tr><td><b>Mặc, đeo, cởi</b></td><td class="n">3/8</td><td class="jp">めがねを <b>かける</b> <span class="yr">2013</span> · くつを <b>ぬぐ</b> <span class="yr">2021</span> · くつを <b>はく</b> <span class="yr">2024</span><br><span class="note">きる: áo · はく: quần, giày · かぶる: mũ · かける: kính · ぬぐ: cởi</span></td></tr>
+      <tr><td><b>Quên đồ → hậu quả</b></td><td class="n">3/8</td><td class="jp"><b>とけい</b>を わすれた → じかんが わからない <span class="yr">2018</span> · <b>さいふ</b>を わすれた → おかねが ない <span class="yr">2024</span> · さいふを わすれた → <b>こまりました</b> <span class="yr">7/2025</span></td></tr>
+      <tr><td><b>アパートの 2かい</b></td><td class="n">3/8</td><td class="jp">この <b>アパート</b>の 2かい <span class="yr">2010 · 2018 · 2021</span></td></tr>
+      <tr><td><b>Giao thông</b></td><td class="n">3/8</td><td class="jp">つぎの <b>えき</b>で おりる <span class="yr">2013</span> · <span class="weak">バスを <b>おりる</b></span> <span class="yr">12/2025</span> · しんごうで みちを <b>わたる</b> <span class="yr">2026</span> · とおい → バスで いく <span class="yr">2024</span></td></tr>
+      <tr><td><b>Tính từ theo ngữ cảnh</b></td><td class="n">8/8</td><td class="jp">そうじした → <b>きれい</b> <span class="yr">2010</span> · ストーブ → <b>さむい</b> <span class="yr">2013</span> · さとう → <b>あまい</b>, えきに ちかい → <b>べんり</b> <span class="yr">2018</span> · かみのけ → <b>ながい</b> <span class="yr">2021</span> · <b>とおい</b> <span class="yr">2024</span> · ははの <b>たいせつな</b> とけい <span class="yr">7/2025</span> · <span class="weak">しゅくだい たくさん → <b>たいへん</b></span> <span class="yr">12/2025</span> · <span class="weak">のぼらないで → <b>あぶない</b></span> <span class="yr">2026</span></td></tr>
+      <tr><td><b>ちず を かく</b></td><td class="n">2/8</td><td class="jp">えきから…までの <b>ちず</b>を かいて <span class="yr">2010 · 2013</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mondai4">4. Mondai 4 (câu đồng nghĩa): các cặp đã ra</h2>
+  <p class="note">Hay gặp nhất: <b>trái nghĩa + ない</b> (4 đề), <b>かす/かりる, おしえる/ならう</b> (4 đề), <b>giải thích một nơi</b> bằng việc làm ở đó (3 đề).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Câu gốc</th><th>≈ Câu đúng</th><th>Đề</th></tr></thead>
+    <tbody class="jp">
+      <tr><td>おもしろく なかった</td><td>つまらなかった</td><td class="yr">2010</td></tr>
+      <tr><td>しずかじゃ ありませんでした</td><td>うるさかった</td><td class="yr">2013</td></tr>
+      <tr><td>くらい</td><td>あかるくない</td><td class="yr">2018</td></tr>
+      <tr><td>かるい</td><td>おもくない</td><td class="yr">2021</td></tr>
+      <tr><td>やさしい / かんたん</td><td>かんたん / やさしい</td><td class="yr">2018 · 2024</td></tr>
+      <tr><td>ひろい</td><td>おおきい</td><td class="yr">7/2025</td></tr>
+      <tr><td>AはBにかしました</td><td>BはAにかりました</td><td class="yr">2018 · <span class="weak">2026</span> · <span class="weak">N5-01</span></td></tr>
+      <tr><td>AはBにおしえました</td><td>BはAにならいました</td><td class="yr">2024</td></tr>
+      <tr><td>ならいました</td><td>べんきょうしました</td><td class="yr">2013</td></tr>
+      <tr><td>はたらいています</td><td>しごとを しています</td><td class="yr">2013 · 12/2025 · <span class="weak">N5-01</span></td></tr>
+      <tr><td>としょかん</td><td>ほんや ざっしを かりる ところ</td><td class="yr">2013</td></tr>
+      <tr><td>きっさてんへ いきました</td><td>コーヒーを のみに いきました</td><td class="yr">2021</td></tr>
+      <tr><td>きってや はがきを うっている ところ</td><td>ゆうびんきょく</td><td class="yr">12/2025</td></tr>
+      <tr><td>トイレ</td><td>おてあらい</td><td class="yr">2026</td></tr>
+      <tr><td>まいばん</td><td>まいにち よる / よるは いつも</td><td class="yr">2010 · 2013</td></tr>
+      <tr><td>けさ</td><td>きょうの あさ</td><td class="yr">2024</td></tr>
+      <tr><td>にねんまえ</td><td>おととし</td><td class="yr">2010</td></tr>
+      <tr><td>たんじょうび</td><td>うまれた ひ</td><td class="yr">2010</td></tr>
+      <tr><td>そうじを しました</td><td>へやは きれいです</td><td class="yr">2021</td></tr>
+      <tr><td>せんたくしました</td><td>ふくを あらいました</td><td class="yr">2018</td></tr>
+      <tr><td>ゆうめいです</td><td>みんな しって います</td><td class="yr">2026</td></tr>
+      <tr><td>くだもの</td><td>りんごや みかん</td><td class="yr">7/2025</td></tr>
+      <tr><td>さんぽしています</td><td>あるいて います</td><td class="yr">7/2025</td></tr>
+      <tr><td><span class="weak">そば</span></td><td>ちかく</td><td class="yr">12/2025</td></tr>
+      <tr><td>たてもの</td><td>ビル</td><td class="yr">2010</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="tu">5. Từ xuất hiện trong nhiều đề nhất</h2>
+  <p class="note">Máy đếm trên toàn bộ 8 đề (cả bài đọc và lời thoại nghe), theo danh sách từ của web. Số liệu gần đúng. Bấm vào ô để hiện nghĩa khi đang ẩn.</p>
+  <div class="bar"><button class="chip" id="tMean" aria-pressed="false">Ẩn nghĩa để tự kiểm tra</button></div>
+  <div id="freq"></div>
+
+  <h2 id="quiz">6. Quiz 82 câu Mondai 1–2 thật (5 đề cũ)</h2>
+  <p class="note">Lấy nguyên câu và đáp án từ đề 2010, 7/2013, 2018, 12/2021, 7/2024. (Câu của 7/2025, 12/2025, 7/2026 bạn đã làm, nằm trong <a href="quiz-loi-sai.html#ngay-mai">Quiz lỗi sai</a>.) Phần gạch chân không có furigana, giống đề thật.</p>
+  <div class="bar">
+    <span class="score" id="score"></span>
+    <button class="chip" id="onlyWrong" aria-pressed="false">Chỉ làm câu còn sai</button>
+    <button class="chip" id="reset">Làm lại</button>
+  </div>
+  <div id="quizbox"></div>
+</div>
+
+<script>
+const FREQ = [{"w":"山","r":"やま","vi":"núi","ne":8},{"w":"今","r":"いま","vi":"bây giờ","ne":8},{"w":"今日","r":"きょう","vi":"hôm nay","ne":8},{"w":"昨日","r":"きのう","vi":"hôm qua","ne":8},{"w":"行きます","r":"いきます","vi":"đi","ne":8},{"w":"～枚","r":"～まい","vi":"～ tờ, tấm, trang","ne":8},{"w":"部屋","r":"へや","vi":"căn phòng","ne":8},{"w":"店","r":"みせ","vi":"cửa hàng","ne":8},{"w":"持ちます","r":"もちます","vi":"có, cầm","ne":8},{"w":"近い","r":"ちかい","vi":"gần","ne":8},{"w":"前","r":"まえ","vi":"trước đây, phía trước","ne":8},{"w":"町","r":"まち","vi":"thành phố, thị trấn","ne":8},{"w":"話します","r":"はなします","vi":"nói chuyện","ne":8},{"w":"いい","r":"いい","vi":"tốt, hay","ne":8},{"w":"買います","r":"かいます","vi":"mua","ne":8},{"w":"友達","r":"ともだち","vi":"bạn bè","ne":8},{"w":"読みます","r":"よみます","vi":"đọc","ne":8},{"w":"安い","r":"やすい","vi":"rẻ","ne":8},{"w":"見ます","r":"みます","vi":"xem, nhìn","ne":8},{"w":"～歳","r":"～さい","vi":"～ tuổi (tham khảo thêm trang bên 169)","ne":8},{"w":"朝","r":"あさ","vi":"sáng sớm, buổi sáng","ne":8},{"w":"バス","r":"バス","vi":"xe buýt","ne":8},{"w":"学生","r":"がくせい","vi":"học sinh, sinh viên","ne":8},{"w":"～円","r":"～えん","vi":"yên (đơn vị tiền tệ của Nhật)","ne":8},{"w":"食べます","r":"たべます","vi":"ăn","ne":8},{"w":"好き","r":"すき","vi":"thích","ne":8},{"w":"どこ","r":"どこ","vi":"chỗ nào; ở đâu","ne":8},{"w":"近く","r":"ちかく","vi":"gần, nơi lân cận","ne":8},{"w":"ケーキ","r":"ケーキ","vi":"bánh kem","ne":8},{"w":"もう","r":"もう","vi":"đã, rồi","ne":8},{"w":"日本","r":"にほん","vi":"Nhật Bản","ne":8},{"w":"電話","r":"でんわ","vi":"cuộc điện thoại, điện thoại","ne":8},{"w":"いつ","r":"いつ","vi":"khi nào","ne":8},{"w":"作ります","r":"つくります","vi":"làm, tạo ra","ne":8},{"w":"～時間","r":"～じかん","vi":"～ tiếng","ne":8},{"w":"すごく/とても","r":"すごく/ とても","vi":"rất","ne":8},{"w":"先週","r":"せんしゅう","vi":"tuần trước","ne":8},{"w":"いつも","r":"いつも","vi":"lúc nào cũng","ne":8},{"w":"書きます","r":"かきます","vi":"viết","ne":8},{"w":"お願いします","r":"おねがいします","vi":"nhờ anh/chị.","ne":8},{"w":"お願い","r":"おねがい","vi":"nhờ, nhờ vả","ne":8},{"w":"男の人","r":"おとこのひと","vi":"đàn ông, con trai","ne":8},{"w":"一緒に","r":"いっしょに","vi":"cùng nhau","ne":8},{"w":"駅","r":"えき","vi":"nhà ga","ne":7},{"w":"来ます","r":"きます","vi":"đến","ne":7},{"w":"はい","r":"はい","vi":"vâng/ có","ne":7},{"w":"～杯","r":"～はい/ ばい/ ぱい","vi":"～ cốc","ne":7},{"w":"映画","r":"えいが","vi":"phim ảnh","ne":7},{"w":"高い","r":"たかい","vi":"cao, đắt","ne":7},{"w":"先生","r":"せんせい","vi":"thầy/ cô giáo","ne":7},{"w":"家","r":"いえ","vi":"nhà","ne":7},{"w":"コーヒー","r":"コーヒー","vi":"cà phê","ne":7},{"w":"うち","r":"うち","vi":"nhà (Ngoài ra còn có nghĩa là \"tôi, tớ\" hay \"chúng tôi\")","ne":7},{"w":"きれい","r":"きれい","vi":"sạch, đẹp","ne":7},{"w":"歩きます","r":"あるきます","vi":"đi bộ","ne":7},{"w":"会社","r":"かいしゃ","vi":"công ty","ne":7},{"w":"料理","r":"りょうり","vi":"món ăn, việc nấu ăn","ne":7},{"w":"中","r":"なか","vi":"bên trong","ne":7},{"w":"休みます","r":"やすみます","vi":"nghỉ ngơi","ne":7},{"w":"飲みます","r":"のみます","vi":"uống","ne":7},{"w":"授業","r":"じゅぎょう","vi":"giờ học","ne":7},{"w":"着く","r":"つく","vi":"đến (nơi)","ne":7},{"w":"買い物","r":"かいもの","vi":"mua sắm","ne":7},{"w":"学校","r":"がっこう","vi":"trường học","ne":7},{"w":"明日","r":"あした","vi":"ngày mai","ne":7},{"w":"電車","r":"でんしゃ","vi":"tàu điện","ne":7},{"w":"下","r":"した","vi":"bên dưới","ne":7},{"w":"あと","r":"あと","vi":"ngoài ra, và còn","ne":7},{"w":"たくさん","r":"たくさん","vi":"nhiều","ne":7},{"w":"～月","r":"～がつ","vi":"tháng ～","ne":7},{"w":"教室","r":"きょうしつ","vi":"lớp học","ne":7},{"w":"日本語","r":"にほんご","vi":"tiếng Nhật","ne":7},{"w":"日曜日","r":"にちようび","vi":"Chủ nhật","ne":7},{"w":"女の人","r":"おんなのひと","vi":"phụ nữ, con gái","ne":7},{"w":"月","r":"つき","vi":"mặt trăng","ne":7},{"w":"おいしい","r":"おいしい","vi":"ngon","ne":7},{"w":"ちょっと/少し","r":"ちょっと/ すこし","vi":"một chút","ne":7},{"w":"でも","r":"でも","vi":"nhưng","ne":7},{"w":"それから","r":"それから","vi":"ngoài ra, và còn, sau đó","ne":7},{"w":"欲しい","r":"ほしい","vi":"muốn","ne":7},{"w":"あまり","r":"あまり","vi":"không ～ lắm","ne":7},{"w":"花","r":"はな","vi":"bông hoa","ne":6},{"w":"空","r":"そら","vi":"bầu trời","ne":6},{"w":"多い","r":"おおい","vi":"nhiều","ne":6},{"w":"長い","r":"ながい","vi":"dài","ne":6},{"w":"外","r":"そと","vi":"bên ngoài","ne":6},{"w":"本","r":"ほん","vi":"sách","ne":6},{"w":"勉強","r":"べんきょう","vi":"việc học","ne":6},{"w":"公園","r":"こうえん","vi":"công viên","ne":6},{"w":"難しい","r":"むずかしい","vi":"khó","ne":6},{"w":"一番","r":"いちばん","vi":"nhất, số một","ne":6},{"w":"上手","r":"じょうず","vi":"giỏi","ne":6},{"w":"広い","r":"ひろい","vi":"rộng","ne":6},{"w":"暑い","r":"あつい","vi":"nóng","ne":6},{"w":"国","r":"くに","vi":"đất nước, quê hương","ne":6},{"w":"来月","r":"らいげつ","vi":"tháng sau","ne":6},{"w":"夜","r":"よる","vi":"buổi tối","ne":6},{"w":"泳ぎます","r":"およぎます","vi":"bơi","ne":6},{"w":"喫茶店","r":"きっさてん","vi":"quán nước, quán giải khát","ne":6},{"w":"水","r":"みず","vi":"nước","ne":6},{"w":"昼","r":"ひる","vi":"buổi trưa","ne":6},{"w":"毎日","r":"まいにち","vi":"hàng ngày, ngày nào cũng","ne":6},{"w":"旅行","r":"りょこう","vi":"du lịch","ne":6},{"w":"宿題","r":"しゅくだい","vi":"bài về nhà","ne":6},{"w":"土曜日","r":"どようび","vi":"thứ Bảy","ne":6},{"w":"聞きます","r":"ききます","vi":"① nghe ② hỏi","ne":6},{"w":"寝ます","r":"ねます","vi":"ngủ","ne":6},{"w":"楽しい","r":"たのしい","vi":"vui","ne":6},{"w":"～くらい/ぐらい","r":"～くらい/ぐらい","vi":"khoảng ～","ne":6},{"w":"お菓子","r":"おかし","vi":"bánh kẹo","ne":6},{"w":"木","r":"き","vi":"cây","ne":6},{"w":"午後","r":"ごご","vi":"P.M / chiều","ne":6},{"w":"本屋","r":"ほんや","vi":"hiệu sách","ne":6},{"w":"どの～","r":"どの～","vi":"cái ～ nào (đứng trước danh từ)","ne":6},{"w":"誕生日","r":"たんじょうび","vi":"sinh nhật","ne":6},{"w":"よく","r":"よく","vi":"thường, hay","ne":6},{"w":"デパート","r":"デパート","vi":"trung tâm mua sắm","ne":6},{"w":"水曜日","r":"すいようび","vi":"thứ Tư","ne":6},{"w":"大学","r":"だいがく","vi":"trường đại học","ne":6},{"w":"留学","r":"りゅうがく","vi":"du học","ne":6},{"w":"すみません","r":"すみません","vi":"① xin lỗi ② cảm ơn (do cảm thấy áy náy khi phiền người khác giúp đỡ mì…","ne":6},{"w":"桜","r":"さくら","vi":"hoa anh đào","ne":6},{"w":"もの","r":"もの","vi":"đồ vật","ne":6},{"w":"何時","r":"なんじ","vi":"mấy giờ","ne":6},{"w":"いいえ","r":"いいえ","vi":"không (ý nghĩa phủ định đơn thuần)","ne":6}];
+// [năm, câu, đáp án (đúng đầu tiên)]  · [[...]] = phần gạch chân
+const QZ = [
+  ['2010 · câu 1','[[先週]] デパートへ かいものに いきました。',['せんしゅう','せんしゅ','ぜんしゅ','ぜんしゅう']],
+  ['2010 · câu 2','ごはんの [[後]]で さんぽします。',['あと','つぎ','うしろ','まえ']],
+  ['2010 · câu 3','もういちど [[言って]] ください。',['いって','きって','まって','たって']],
+  ['2010 · câu 4','ちかくに [[山]]が あります。',['やま','かわ','いけ','うみ']],
+  ['2010 · câu 5','この ホテルは へやが [[多い]]です。',['おおい','すくない','せまい','ひろい']],
+  ['2010 · câu 6','ともだちと いっしょに [[学校]]に いきます。',['がっこう','がこう','がこお','がっこお']],
+  ['2010 · câu 7','えんぴつが [[六本]] あります。',['ろっぽん','ろくぼん','ろくぽん','ろっぼん']],
+  ['2010 · câu 8','この [[新聞]]は いくらですか。',['しんぶん','しんむん','しむん','しぶん']],
+  ['2010 · câu 9','この カメラは [[安い]]です。',['やすい','たかい','おもい','かるい']],
+  ['2010 · câu 10','かさは [[外]]に あります。',['そと','いえ','なか','にわ']],
+  ['2010 · câu 11','けさ [[しゃわー]]を あびました。',['シャワー','シャウー','ツァワー','ツァウー']],
+  ['2010 · câu 12','コーヒーを [[のみました]]。',['飲みました','飯みました','餃みました','食みました']],
+  ['2010 · câu 13','あたらしい [[くるま]]を かいました。',['車','卓','早','真']],
+  ['2010 · câu 14','この ぼうしは 1000[[えん]]です。',['円','内','用','冊']],
+  ['2010 · câu 15','しゅくだいが [[はんぶん]] おわりました。',['半分','羊文','半文','羊分']],
+  ['2010 · câu 16','わたしの うちに [[きませんか]]。',['来ませんか','采ませんか','木ませんか','未ませんか']],
+  ['2010 · câu 17','きのう たなかさんに [[あいました]]。',['会いました','見いました','書いました','話いました']],
+  ['2010 · câu 18','いもうとと [[おなじ]] ふくを かいました。',['同じ','回じ','可じ','固じ']],
+  ['7/2013 · câu 1','いすの [[上]]に ねこが います。',['うえ','した','まえ','よこ']],
+  ['7/2013 · câu 2','きのうから [[目]]が いたいです。',['め','みみ','あたま','おなか']],
+  ['7/2013 · câu 3','[[父]]の しゅみは テニスです。',['ちち','あに','はは','あね']],
+  ['7/2013 · câu 4','きょうは いい [[天気]]ですね。',['てんき','でんき','でんぎ','てんぎ']],
+  ['7/2013 · câu 5','きのう たなかさんに [[話しました]]。',['はなしました','かしました','かえしました','わたしました']],
+  ['7/2013 · câu 6','アパートの [[南がわ]]に こうえんが あります。',['みなみがわ','ひがしがわ','きたがわ','にしがわ']],
+  ['7/2013 · câu 7','そとに [[出て]] ください。',['でて','だて','でして','だして']],
+  ['7/2013 · câu 8','あの [[女の子]]は 5さいです。',['おんなのこ','おんなのこう','おなのこ','おなのこう']],
+  ['7/2013 · câu 9','にほんごの せんせいは [[何人]] いますか。',['なんにん','なんひと','なににん','なにひと']],
+  ['7/2013 · câu 10','この とけいは [[八百円]]です。',['はっぴゃくえん','はちぴゃくえん','はっひゃくえん','はちひゃくえん']],
+  ['7/2013 · câu 11','[[土よう日]]に テストが あります。',['どようび','かようび','きんようび','もくようび']],
+  ['7/2013 · câu 12','けさは [[四時]]に おきました。',['よじ','よんじ','くじ','きゅうじ']],
+  ['7/2013 · câu 13','[[たくしー]]で どのくらい かかりますか。',['タクシー','クタシー','タクツー','クタツー']],
+  ['7/2013 · câu 14','ぎんこうは あの [[おおきい]] ビルの 1かいです。',['大きい','太い','大い','太きい']],
+  ['7/2013 · câu 15','きのう [[ともだち]]と うみへ いきました。',['友だち','支だち','反だち','皮だち']],
+  ['7/2013 · câu 16','わたしは まいにち パンを [[たべます]]。',['食べます','飲べます','倉べます','飽べます']],
+  ['7/2013 · câu 17','りんごが [[みっつ]] あります。',['三つ','五つ','七つ','六つ']],
+  ['7/2013 · câu 18','[[らいねん]]、にほんへ いきます。',['来年','今年','来月','今月']],
+  ['7/2013 · câu 19','この [[みせ]]は 10じに あきます。',['店','庄','居','屋']],
+  ['7/2013 · câu 20','おがわさんは いま [[しんぶん]]を よんで います。',['新聞','親聞','新問','親間']],
+  ['2018 · câu 1','あしたは [[雨]]ですか。',['あめ','ゆき','くもり','はれ']],
+  ['2018 · câu 2','きょうしつで [[書いて]] ください。',['かいて','はいて','きいて','ひいて']],
+  ['2018 · câu 3','しゃしんは はこの [[中]]に あります。',['なか','よこ','そと','そば']],
+  ['2018 · câu 4','この いすは [[小さい]]です。',['ちいさい','しいさい','しさい','ちさい']],
+  ['2018 · câu 5','あしたは [[火よう日]]です。',['かようび','どようび','すいようび','にちようび']],
+  ['2018 · câu 6','きれいな [[空]]ですね。',['そら','にわ','うみ','いえ']],
+  ['2018 · câu 7','せいとは [[百人]] います。',['ひゃくにん','びゃくじん','びゃくにん','ひゃくじん']],
+  ['2018 · câu 8','[[魚]]が たくさん いますよ。',['さかな','いぬ','とり','ねこ']],
+  ['2018 · câu 9','パンを [[半分]] ともだちに あげました。',['はんぶん','ほんふん','ほんぶん','はんふん']],
+  ['2018 · câu 10','ぎんこうと スーパーの [[間]]に ほそい みちが あります。',['あいだ','あいた','どなり','となり']],
+  ['2018 · câu 11','たまを [[三つ]] とって ください。',['みっつ','いつつ','さんつ','ごつ']],
+  ['2018 · câu 12','きょうは [[天気]]が いいですね。',['てんき','げんき','けんき','でんき']],
+  ['2018 · câu 13','この [[わいしゃつ]]を ください。',['ワイシャツ','ワイシャソ','ウイシャソ','ウイシャツ']],
+  ['2018 · câu 14','わたしの くには [[かわ]]が おおいです。',['川','木','山','花']],
+  ['2018 · câu 15','ヤンさんの [[がっこう]]は どこですか。',['学校','宇枚','学枚','宇校']],
+  ['2018 · câu 16','この ざっしを [[みて]] ください。',['見て','買て','目て','貝て']],
+  ['2018 · câu 17','この カメラは [[たかい]]ですね。',['高い','古い','新い','安い']],
+  ['2018 · câu 18','きのうは [[かいしゃ]]を やすみました。',['会社','公仕','会仕','公社']],
+  ['2018 · câu 19','まだ [[いわないで]] ください。',['言わないで','立わないで','行わないで','食わないで']],
+  ['2018 · câu 20','[[らいげつ]] けっこん します。',['来月','今月','今週','来週']],
+  ['12/2021 · câu 1','らいげつ [[国]]へ かえります。',['くに','こく','ぐに','ごく']],
+  ['12/2021 · câu 2','あそこに いるのは リーさんの [[お父さん]]です。',['おとうさん','おねえさん','おかあさん','おにいさん']],
+  ['12/2021 · câu 3','がくせいが [[百人]] います。',['ひゃくにん','はくにん','びゃくにん','ぴゃくにん']],
+  ['12/2021 · câu 4','あそこに やまださんが [[立って]] います。',['たって','まって','きって','もって']],
+  ['12/2021 · câu 5','ぜんぶで [[五分]]くらい あります。',['ごふん','ごほん','さんぷん','さんぽん']],
+  ['12/2021 · câu 6','きょうは くるまが [[少ない]]ですね。',['すくない','すこない','すきない','すかない']],
+  ['12/2021 · câu 7','すぐ そとに [[出て]] ください。',['でて','だして','でして','だて']],
+  ['12/2021 · câu 8','ここで [[でんしゃ]]に のります。',['電車','電東','雷東','雷車']],
+  ['12/2021 · câu 9','あさから [[て]]が いたいです。',['手','足','耳','目']],
+  ['12/2021 · câu 10','おとといは [[かようび]]でした。',['火よう日','月よう日','木よう日','金よう日']],
+  ['12/2021 · câu 11','これが いちばん [[やすい]]です。',['安い','高い','古い','多い']],
+  ['12/2021 · câu 12','いま、はやしさんが [[はなして]] います。',['話して','読して','語して','説して']],
+  ['7/2024 · câu 1','いま [[店]]の まえに います。',['みせ','いえ','えき','へや']],
+  ['7/2024 · câu 2','たなかさんは いま [[外国]]に います。',['がいこく','がいしゃ','かいしゃ','かいこく']],
+  ['7/2024 · câu 3','さとうさんは [[話]]が じょうずです。',['はなし','うた','え','じ']],
+  ['7/2024 · câu 4','はやしさんも [[読んで]] ください。',['よんで','あそんで','ならんで','やすんで']],
+  ['7/2024 · câu 5','あたらしい こうえんは まちの [[北がわ]]に あります。',['きたがわ','ひがしがわ','みなみがわ','にしがわ']],
+  ['7/2024 · câu 6','わたしは [[九月]]に けっこんします。',['くがつ','きゅうがつ','くげつ','きゅうげつ']],
+  ['7/2024 · câu 7','きのう [[来なかった]] ひとは だれですか。',['こなかった','きなかった','いなかった','ねなかった']],
+  ['7/2024 · câu 8','[[てんき]]が わるいですから、うちに いましょう。',['天気','天汽','矢気','矢汽']],
+  ['7/2024 · câu 9','あちらの [[そら]]を みて ください。',['空','犬','花','山']],
+  ['7/2024 · câu 10','さとうさんも [[たって]] ください。',['立って','食って','位って','喰って']],
+  ['7/2024 · câu 11','[[がくせい]]は なんにん いますか。',['学生','先生','学主','先主']],
+  ['7/2024 · câu 12','かいだんを [[おりて]] ください。',['下りて','上りて','止りて','不りて']],
+];
+
+// ---- danh sách từ
+const GR = [[8, 'Ra trong cả 8 đề'], [7, 'Ra trong 7 đề'], [6, 'Ra trong 6 đề']];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.getElementById('freq').innerHTML = GR.map(([n, t]) => {
+  const it = FREQ.filter((x) => x.ne === n);
+  return '<h3>' + t + ' (' + it.length + ' từ)</h3><div class="words">' + it.map((x) =>
+    '<div class="w"><div class="t">' + esc(x.w) + '</div><div class="r">' + (x.r !== x.w ? esc(x.r) : '&nbsp;') + '</div><div class="m">' + esc(x.vi) + '</div></div>').join('') + '</div>';
+}).join('');
+document.getElementById('freq').addEventListener('click', (e) => { const w = e.target.closest('.w'); if (w) w.classList.toggle('show'); });
+document.getElementById('tMean').addEventListener('click', (e) => {
+  const b = e.currentTarget, p = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', String(p)); document.body.classList.toggle('hidemean', p);
+  document.querySelectorAll('.w.show').forEach((w) => w.classList.remove('show'));
+});
+
+// ---- quiz
+const KEY = 'n5-quiz-de-that';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+let onlyWrong = false, session = {};
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const U = (s) => esc(s).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>');
+function build() {
+  session = {};
+  const list = QZ.map((q, i) => [q, i]).filter(([q, i]) => !onlyWrong || store[i] === false);
+  document.getElementById('quizbox').innerHTML = list.length ? list.map(([q, i]) => {
+    const opts = shuffle(q[2].map((o, k) => [o, k === 0]));
+    return '<section class="q" data-i="' + i + '"><div class="tag">' + q[0] + (store[i] === false ? ' · lần trước: sai' : store[i] === true ? ' · lần trước: đúng' : '') + '</div>' +
+      '<p class="stem" lang="ja">' + U(q[1]) + '</p><div class="opts">' +
+      opts.map((o, k) => '<button class="opt" data-ok="' + (o[1] ? 1 : 0) + '" lang="ja"><b>' + (k + 1) + '</b>' + esc(o[0]) + '</button>').join('') +
+      '</div><div class="fb"><b class="res"></b> Đáp án: <span lang="ja">' + esc(q[2][0]) + '</span></div></section>';
+  }).join('') : '<p class="note">Không còn câu sai. Giỏi lắm!</p>';
+  score();
+}
+function score() {
+  const total = document.querySelectorAll('#quizbox .q').length;
+  const done = Object.keys(session).length, ok = Object.values(session).filter(Boolean).length;
+  const wrong = Object.values(store).filter((v) => v === false).length;
+  document.getElementById('score').textContent = 'Đã làm ' + done + '/' + total + ' · đúng ' + ok + ' · còn ' + wrong + ' câu đang sai';
+}
+document.getElementById('quizbox').addEventListener('click', (e) => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  const sec = b.closest('.q'); if (sec.classList.contains('done')) return;
+  const good = b.dataset.ok === '1';
+  sec.classList.add('done');
+  sec.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('good'); });
+  if (!good) b.classList.add('wrong');
+  const fb = sec.querySelector('.fb'); fb.classList.toggle('bad', !good);
+  fb.querySelector('.res').textContent = good ? 'Đúng.' : 'Chưa đúng.';
+  session[sec.dataset.i] = good; store[sec.dataset.i] = good; save(); score();
+});
+document.getElementById('onlyWrong').addEventListener('click', (e) => { onlyWrong = !onlyWrong; e.currentTarget.setAttribute('aria-pressed', String(onlyWrong)); build(); });
+document.getElementById('reset').addEventListener('click', () => { build(); document.getElementById('quiz').scrollIntoView(); });
+build();
+</script>
+</body>
+</html>
