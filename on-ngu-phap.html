@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn ngữ pháp N5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f5; --card:#ffffff; --ink:#1d2b22; --muted:#5d6b62; --line:#dde5df;
+  --accent:#2f8f5b; --accent-soft:#e3f3ea; --rt:#2f8f5b;
+  --bad:#c0392b; --bad-soft:#fbe9e7; --warn-soft:#fff6dd;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+    --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+    --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+  --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+  --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+a{color:var(--accent)}
+h1{font-size:1.4rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:34px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 12px}
+.note{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav.toc a,.chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.plan li{margin:4px 0}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.tablewrap{overflow-x:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap;font-weight:700;color:var(--accent)}
+td .jp{font-size:1.02rem}
+.weak{color:var(--bad);font-weight:600}
+.yr{color:var(--muted);font-size:.82rem}
+.trap{display:grid;grid-template-columns:1fr;gap:8px}
+.trap .card{margin:0}
+.trap b{display:block;margin-bottom:2px}
+.ok{color:var(--accent);font-weight:700}
+.no{color:var(--bad);text-decoration:line-through}
+/* danh sách từ */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}
+.w{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.w .t{font-family:"Noto Sans JP",sans-serif;font-size:1.15rem;font-weight:500}
+.w .r{font-family:"Noto Sans JP",sans-serif;color:var(--rt);font-size:.9rem}
+.w .m{font-size:.88rem;color:var(--muted)}
+body.hidemean .w .m, body.hidemean .w .r{visibility:hidden}
+body.hidemean .w.show .m, body.hidemean .w.show .r{visibility:visible}
+.w{cursor:pointer}
+/* quiz */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.score{font-weight:600}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.q .tag{font-size:.8rem;color:var(--muted)}
+.stem{font-family:"Noto Sans JP",sans-serif;font-size:1.25rem;line-height:2.1;margin:2px 0 6px}
+.stem u{text-decoration-thickness:2px;text-underline-offset:5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font-family:"Noto Sans JP",sans-serif;font-size:1.08rem;line-height:1.9;text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;min-width:0}
+.opt b{display:inline-block;width:1.5em;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-size:.9rem}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{display:none;margin-top:8px;border-left:3px solid var(--accent);padding:3px 0 3px 10px;font-size:.93rem}
+.fb.bad{border-color:var(--bad)}
+.q.done .fb{display:block}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.stem{font-size:1.12rem}}
+</style>
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+.tabs .chip{font-size:.92rem;padding:7px 14px}
+.stem rt{font-size:.55em;color:var(--rt)}
+.fb .ex{display:block;margin-top:3px;color:var(--muted)}
+.fb .full{display:block;margin-top:3px;font-family:"Noto Sans JP",sans-serif;font-size:1.05rem;line-height:2}
+.fb .full rt{font-size:.55em;color:var(--rt)}
+.tip{background:var(--warn-soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.93rem}
+.slot{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--muted);margin:0 3px;text-align:center;line-height:1.4}
+.slot.star{border-color:var(--accent);color:var(--accent);font-weight:700}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}
+.rule h3{margin:4px 0 8px}
+.rule table{border:0}
+.rule td{font-size:.95rem}
+.rule td:first-child{font-family:"Noto Sans JP",sans-serif;font-weight:700;color:var(--accent);white-space:nowrap}
+.rule .jp rt{font-size:.55em;color:var(--rt)}
+.wrongs{color:var(--bad);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 6px"><a href="./">← Về trang ôn tiếng Nhật</a> · <a href="on-tu-vung.html">Ôn từ vựng</a> · <a href="quiz-loi-sai.html">Quiz lỗi sai</a></p>
+  <h1>Ôn ngữ pháp N5 bằng đề thật</h1>
+  <p class="sub">Câu Mondai 1 (chọn trợ từ, mẫu câu) và Mondai 2 (sắp xếp ★) lấy từ đề thật 2010, 2013, 2018, 2021, 7/2024, 12/2025. Đây là những đề bạn chưa làm phần ngữ pháp. Chữ Hán có furigana.</p>
+
+  <div class="tabs" role="group" aria-label="Chọn phần ôn">
+    <button class="chip" data-set="ghi" aria-pressed="false">0. Ghi nhớ nhanh</button>
+    <button class="chip" data-set="m1" aria-pressed="true">1. Chọn trợ từ, mẫu câu</button>
+    <button class="chip" data-set="m2" aria-pressed="false">2. Sắp xếp ★</button>
+  </div>
+  <div class="tip" id="tip"></div>
+  <div class="bar" id="qbar">
+    <span class="score" id="score"></span>
+    <button class="chip" id="onlyWrong" aria-pressed="false">Chỉ làm câu còn sai</button>
+    <button class="chip" id="reset">Làm lại</button>
+  </div>
+  <div id="quizbox"></div>
+  <div id="ghibox" hidden>
+    <div class="rule"><h3>Trợ từ hay ra trong đề</h3><table>
+      <tr><td>に</td><td>giờ, ngày (7時<b>に</b>); đi đến (学校<b>に</b> 行く); 会う, 乗る (先生<b>に</b> 会う); nhận từ ai (兄<b>に</b> もらう); rẽ (右<b>に</b> まがる); một tháng 2 lần (一か月<b>に</b> 2回)</td></tr>
+      <tr><td>で</td><td>nơi làm việc gì (銀行<b>で</b> はたらく); phương tiện (ひこうき<b>で</b>, バス<b>で</b>); một mình (ひとり<b>で</b>); tổng giá (五つ<b>で</b> 1000円); nối tính từ な/danh từ (きれい<b>で</b>、静か)</td></tr>
+      <tr><td>を</td><td>rời khỏi nơi nào (家<b>を</b> 出る); đi qua (みち<b>を</b> わたる, かど<b>を</b> まがる); シャワー<b>を</b> あびる</td></tr>
+      <tr><td>が</td><td>ほしい, 好き, じょうず, わかる, ある/いる đi với <b>が</b>; AはBが〜 (にわ<b>が</b> 広い); chủ ngữ của câu phụ (父<b>が</b> 作った)</td></tr>
+      <tr><td>は</td><td>đối chiếu (きのう<b>は</b> 寒かった、今日<b>は</b> 寒くない); câu phủ định (テスト<b>は</b> ありません); hỏi về người (田中さん<b>は</b>…)</td></tr>
+      <tr><td>から / まで</td><td>từ đâu (まど<b>から</b> 入る); đến khi nào (来月<b>まで</b> 日本に いる)</td></tr>
+      <tr><td>や〜など</td><td>liệt kê không hết (かばん<b>や</b> くつ<b>など</b>)</td></tr>
+      <tr><td>と</td><td>và (liệt kê đủ); cùng với ai (友達<b>と</b>); AとB と どちらが</td></tr>
+      <tr><td>の</td><td>của, thuộc (日本<b>の</b> ラーメン, 大学<b>の</b> 学生); đồ của ai (山田さん<b>の</b>です)</td></tr>
+      <tr><td>より / ほうが</td><td>Aは B<b>より</b> 〜 (hơn B)</td></tr>
+      <tr><td>ぐらい / ごろ</td><td><b>ぐらい</b>: khoảng (số lượng, thời gian kéo dài: 30分ぐらい). <b>ごろ</b>: khoảng (mốc giờ: 7時ごろ)</td></tr>
+      <tr><td>何か / 何も</td><td>何<b>か</b> 飲みませんか (cái gì đó); 何<b>も</b> 買いませんでした (không… gì, đi với phủ định)</td></tr>
+    </table></div>
+    <div class="rule"><h3>Mẫu câu hay ra</h3><table>
+      <tr><td>Vる まえに</td><td>trước khi: 食べる<b>まえに</b>, ねる<b>前に</b> (động từ thể từ điển)</td></tr>
+      <tr><td>Vた あとで</td><td>sau khi: おわった<b>あとで</b></td></tr>
+      <tr><td>Vます ながら</td><td>vừa… vừa: 飲み<b>ながら</b></td></tr>
+      <tr><td>Vたり Vたり する</td><td>lúc thì… lúc thì: 聞いたり、読んだり<b>します</b></td></tr>
+      <tr><td>Vませんか</td><td>mời: キムさんも 来<b>ませんか</b></td></tr>
+      <tr><td>Vましょうか</td><td>đề nghị giúp: 持ち<b>ましょうか</b></td></tr>
+      <tr><td>Vて います</td><td>đang làm: およいで<b>います</b>; làm việc ở đâu: はたらいて<b>います</b></td></tr>
+      <tr><td>あげる / もらう / くれる</td><td>tôi cho người khác: <b>あげる</b>; tôi nhận: <b>もらう</b> (兄に もらいました); người khác cho tôi: <b>くれる</b></td></tr>
+      <tr><td>まだ / もう</td><td>chưa: <b>まだ</b>です; đã… rồi: <b>もう</b> かえりました</td></tr>
+      <tr><td>あまり + phủ định</td><td>không… lắm: <b>あまり</b> ふり<b>ませんでした</b></td></tr>
+      <tr><td>Aい quá khứ phủ định</td><td>おもしろく<b>なかったです</b>; Aな: 好き<b>じゃありませんでした</b></td></tr>
+      <tr><td>Aな + N</td><td><b>ひまな</b> とき, <b>ゆうめいな</b> レストラン</td></tr>
+      <tr><td>Nを おねがいします</td><td>nhờ, gọi món, gọi điện tìm ai: 東京駅まで <b>おねがいします</b></td></tr>
+      <tr><td>いかが / いくら / いくつ</td><td><b>いかが</b>でしたか (thế nào); <b>いくら</b> (bao nhiêu tiền); <b>いくつ</b> (mấy cái, mấy tuổi)</td></tr>
+    </table></div>
+    <div class="rule"><h3>Cách làm câu ★</h3><ol>
+      <li>Đọc phần trước và sau 4 ô. Xem từ cuối cùng nối với chữ ngay sau ô thứ 4 (ví dụ sau ô là いいます → trước đó là danh từ + が).</li>
+      <li>Ghép trợ từ với danh từ trước: <span lang="ja">にわ + が, 本 + を</span>.</li>
+      <li>Viết cả 4 số ra giấy theo đúng thứ tự, <b>sau đó</b> mới tìm số ở vị trí ★. Bạn hay sai vì chọn luôn từ đầu tiên hoặc thứ hai.</li>
+    </ol></div>
+  </div>
+  <div class="bar" id="qbar2"><button class="chip" id="reset2">Làm lại</button><a class="chip" href="#top" onclick="window.scrollTo(0,0);return false">Lên đầu trang</a></div>
+</div>
+
+<script>
+// 漢字{よみ} → ruby
+const R = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+  .replace(/([々\u4e00-\u9fff]+)\{([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Mondai 1: [đề, câu, [đúng, sai, sai, sai], giải thích]
+const M1 = [
+  ['2010','日本{にほん}（　　）ラーメンは おいしいです。',['の','に','を','へ'],'Ramen của Nhật: N の N.'],
+  ['2010','わたしには、きょうだいが 二人{ふたり} います。弟{おとうと}（　　）妹{いもうと}です。',['と','は','も','か'],'Em trai và em gái (đủ 2 người): と.'],
+  ['2010','山下{やました}「田中{たなか}さん（　　）きのう どこかに 出{で}かけましたか。」',['は','で','を','に'],'Hỏi về người: 田中さんは.'],
+  ['2010','（タクシーで）「つぎの かどを 右{みぎ}（　　）まがって ください。」',['に','が','や','か'],'右に まがる: rẽ phải.'],
+  ['2010','きのう、わたしは ひとり（　　）えいがを 見{み}に 行{い}きました。',['で','が','を','は'],'ひとりで: một mình.'],
+  ['2010','「今日{きょう} パーティーが ありますから、田中{たなか}さん（　　）来{き}て ください。」',['も','に','や','で'],'田中さんも: cả anh Tanaka cũng đến nhé.'],
+  ['2010','「この ぼうしは 山田{やまだ}さん（　　）ですか。」「はい。」',['の','や','は','か'],'山田さんの: của anh Yamada.'],
+  ['2010','駅{えき}まで タクシーで 1000円{えん}（　　）です。',['ぐらい','など','ごろ','も'],'Khoảng (số tiền): ぐらい. ごろ chỉ dùng cho mốc giờ.'],
+  ['2010','「さようなら。」「さようなら。また（　　）。」',['来週{らいしゅう}','おととい','今日{きょう}','今月{こんげつ}'],'また 来週: hẹn tuần sau.'],
+  ['2010','母{はは}は 50さいです。父{ちち}は 55さいです。母は 父（　　）5さい わかいです。',['より','から','まで','のほうが'],'AはBより: A hơn B (trẻ hơn bố 5 tuổi).'],
+  ['2010','子{こ}ども「いただきます。」母{はは}「あ、食{た}べる（　　）手{て}を あらいましょう。」',['まえに','のまえに','あとに','のあとに'],'Vる まえに: trước khi ăn. Động từ không cần の.'],
+  ['2010','「東京{とうきょう}でも 雪{ゆき}が ふりますか。」「ええ。でも、きょねんは あまり（　　）。」',['ふりませんでした','ふりません','ふりました','ふります'],'あまり + phủ định; きょねん → quá khứ.'],
+  ['2010','（川{かわ}で）「見{み}て ください。小{ちい}さな 魚{さかな}が たくさん（　　）よ。」',['およいでいます','およぎます','およぎません','およぎました'],'Đang bơi (thấy trước mắt): Vています.'],
+  ['2010','「どこで かいましたか。」「いいえ、これは 兄{あに}に（　　）。」',['もらいました','あげました','うりました','かいました'],'兄に もらいました: được anh trai cho.'],
+  ['2010','たまごりょうりの じょうずな 作{つく}りかたを（　　）読{よ}みました。',['何{なに}かで','何{なに}に','何{なに}も','何{なに}かへ'],'何かで 読みました: đọc ở đâu đó (sách, báo…).'],
+  ['2010','（電話{でんわ}で）「あ、北山{きたやま}です。すみません、（　　）。」「はい。ちょっと まって くださいね。」',['ひろこさんを おねがいします','ひろこさんを ください','ひろこさんと 話{はな}しますか','ひろこさんと 話{はな}しませんか'],'Gọi điện tìm ai: 〜を おねがいします.'],
+  ['2013','私{わたし}は 毎日{まいにち} 1時間{じかん}、漢字{かんじ}（　　）べんきょうを します。',['の','に','と','が'],'漢字の べんきょう: việc học chữ Hán (N の N).'],
+  ['2013','先生{せんせい}「あした、テスト（　　）ありません。」',['は','を','へ','に'],'Phủ định, nhấn mạnh: テストは ありません.'],
+  ['2013','みかんや りんご（　　）の くだものが 好{す}きです。',['など','も','と','か'],'AやBなど: A, B, v.v.'],
+  ['2013','山口{やまぐち}さんの 家{いえ}は にわ（　　）広{ひろ}いです。',['が','の','を','や'],'AはBが〜: nhà thì vườn rộng.'],
+  ['2013','「コーヒーと こうちゃ（　　）どちらが 好{す}きですか。」',['と','へ','も','が'],'AとBと どちらが: A và B cái nào.'],
+  ['2013','「少{すこ}し 休{やす}んで、何{なに}（　　）飲{の}みませんか。」',['か','は','を','に'],'何か: cái gì đó.'],
+  ['2013','そぼは 二{に}ひき（　　）ねこと 住{す}んで います。',['の','が','で','と'],'Số lượng + の + N: 二ひきの ねこ.'],
+  ['2013','「東{ひがし}さんは えいがを 見{み}ますか。」「はい、（　　）見ます。」',['ときどき','あまり','ずっと','だんだん'],'はい + câu khẳng định → ときどき (thỉnh thoảng). あまり đi với phủ định.'],
+  ['2013','「田中{たなか}さんが 今{いま} 読{よ}んでいる（　　）ざっしは 何{なん}の ざっしですか。」',['その','これの','あれの','どの'],'Đồ người nghe đang cầm: その.'],
+  ['2013','「あめと クッキーと チョコレートが あります。（　　）が いいですか。」',['どれ','どんな','どっちか','どれくらい'],'Chọn trong 3 thứ trở lên: どれ.'],
+  ['2013','「（　　）学校{がっこう}へ 行{い}きますか。」「バスです。」',['なにで','なぜ','いつか','どこか'],'Hỏi phương tiện: なにで.'],
+  ['2013','山下{やました}さんは 今{いま}、（　　）中{ちゅう}です。',['電話{でんわ}','電話{でんわ}の','電話{でんわ}する','電話{でんわ}して いる'],'N + 中: đang… (電話中 = đang gọi điện).'],
+  ['2013','私{わたし}は いつも しけんが おわった（　　）旅行{りょこう}に 行{い}きます。',['あとで','が','から','まえに'],'Vた あとで: sau khi.'],
+  ['2013','休{やす}みの 日{ひ}は 家{いえ}で おんがくを 聞{き}いたり、本{ほん}を（　　）います。',['読{よ}んだりして','読{よ}んだり','読{よ}んでいて','読{よ}んでから'],'Vたり Vたり して います.'],
+  ['2013','「ひるごはんは 食{た}べましたか。」「（　　）です。」「じゃあ、いっしょに 食べましょう。」',['まだ','もう','そう','いい'],'Chưa ăn → まだです.'],
+  ['2013','「名前{なまえ}の 読{よ}み方{かた}は ひらがなで 書{か}きますか。」「いいえ、カタカナで（　　）。」',['おねがいします','しますね','書{か}きませんよ','ほしいですか'],'Nhờ viết bằng katakana: カタカナで おねがいします.'],
+  ['2018','私{わたし}は あしたの ひこうき（　　）国{くに}へ 帰{かえ}ります。',['で','を','か','に'],'Phương tiện: ひこうきで.'],
+  ['2018','先週{せんしゅう} デパートで かばん（　　）くつなどを 買{か}いました。',['や','は','も','へ'],'AやBなど.'],
+  ['2018','私{わたし}は 毎朝{まいあさ} 7時{じ}ごろ 家{いえ}（　　）出{で}ます。',['を','に','が','と'],'Rời khỏi: 家を 出る.'],
+  ['2018','きのう スーパーで 田中{たなか}さん（　　）会{あ}いました。',['に','の','を','で'],'Gặp ai: 〜に 会う.'],
+  ['2018','私{わたし}の うちの ほんだなは、きょねん 父{ちち}（　　）作{つく}りました。',['が','を','で','や'],'Người làm trong câu bổ nghĩa: 父が 作りました.'],
+  ['2018','やおやで りんごを 買{か}いました。五{いつ}つ（　　）1,000円{えん}です。',['で','に','や','と'],'Tổng cộng: 五つで 1000円.'],
+  ['2018','きのう（　　）少{すこ}し 寒{さむ}かったですが、今日{きょう}（　　）寒くないです。',['は／は','に／に','も／も','を／を'],'Đối chiếu hai ngày: は…は.'],
+  ['2018','南町{みなみまち}は、海{うみ}が きれい（　　）、静{しず}かです。',['で','や','と','も'],'Nối tính từ な: きれいで.'],
+  ['2018','「林{はやし}さん、（　　）に ある カメラは 林さんのですか。」',['そこ','どこ','その','どの'],'Chỗ gần người nghe + に: そこに. その phải đi với danh từ.'],
+  ['2018','「先週{せんしゅう} はじめて スキーを しました。」「そうですか。（　　）でしたか。」「とても 楽{たの}しかったです。」',['いかが','どちら','どなた','いくつ'],'Hỏi cảm nhận: いかがでしたか.'],
+  ['2018','「大学{だいがく}の じゅぎょうは はじまりましたか。」「いいえ、（　　）です。来週{らいしゅう} はじまります。」',['まだ','よく','もう','ちょっと'],'Chưa bắt đầu: まだです.'],
+  ['2018','いしゃ「一週間{いっしゅうかん} 薬{くすり}を 飲{の}んで、来週{らいしゅう}の 月曜日{げつようび}に（　　）来{き}て ください。」',['また','あまり','たくさん','だんだん'],'また 来て ください: hãy đến lại.'],
+  ['2018','父{ちち}は 毎朝{まいあさ} コーヒーを（　　）ながら 新聞{しんぶん}を 読{よ}みます。',['飲{の}み','飲{の}む','飲{の}んで','飲{の}んだ'],'Vます(bỏ ます) + ながら.'],
+  ['2018','私{わたし}は 小{ちい}さいとき、なっとうが 好{す}き（　　）でした。',['じゃありません','ない','じゃない','ありません'],'Aな quá khứ phủ định: 好きじゃありませんでした.'],
+  ['2018','（ケーキ屋{や}で）「すみません、いちごの ケーキを 二{ふた}つ（　　）。」',['ください','どうぞ','ありますか','ほしいですか'],'Mua hàng: 〜を ください.'],
+  ['2018','「日曜日{にちようび}に、私{わたし}の 家{いえ}で べんきょうを します。キムさんも（　　）。」',['来{き}ませんか','来{き}ませんでしたか','来{き}ていますか','来{き}ていましたか'],'Mời: Vませんか.'],
+  ['2021','きのう 学校{がっこう}で 先生{せんせい}（　　）会{あ}いました。',['に','で','を','へ'],'〜に 会う.'],
+  ['2021','わたしの アパートから 学校{がっこう}まで 30分{ぷん}（　　）かかります。',['ぐらい','を','ごろ','が'],'Khoảng (thời gian kéo dài): ぐらい.'],
+  ['2021','わたしは 毎朝{まいあさ} シャワー（　　）あびます。',['を','で','に','が'],'シャワーを あびる: tắm vòi sen.'],
+  ['2021','雨{あめ}が まど（　　）入{はい}ります。しめて ください。',['から','へ','まで','で'],'Mưa vào từ cửa sổ: まどから.'],
+  ['2021','「アンさんは りょうりを しますか。」「はい。でも、いそがしい 日{ひ}（　　）しません。」',['は','を','で','も'],'Đối chiếu: ngày bận thì không nấu → は.'],
+  ['2021','「すみません、田中{たなか}さんは いますか。」「いいえ、（　　）かえりましたよ。」',['もう','よく','まだ','あまり'],'Đã về rồi: もう かえりました.'],
+  ['2021','（　　）とき、本{ほん}を 読{よ}んだり えいがを 見{み}たり します。',['ひまな','ひま','ひまだ','ひまで'],'Aな + とき: ひまな とき.'],
+  ['2021','「あしたは 山田{やまだ}さんの たんじょうびですね。何{なに}を（　　）か。」「花{はな}は どうですか。」',['あげます','もらいます','もらいました','あげました'],'Mình tặng người khác, chuyện ngày mai: あげます.'],
+  ['2021','（タクシーで）「どこまで 行{い}きますか。」「東京駅{とうきょうえき}まで（　　）。」',['おねがいします','してください','ほしいです','いかがですか'],'Nói điểm đến với taxi: 〜まで おねがいします.'],
+  ['7/2024','私{わたし}は 一{いっ}か月{げつ}（　　）2回{かい}、ギターを 習{なら}っています。',['に','も','が','を'],'Tần suất: 一か月に 2回.'],
+  ['7/2024','日曜日{にちようび}に 買{か}い物{もの}（　　）さんぽを します。',['や','へ','も','ぐらい'],'Liệt kê: 買い物や さんぽ.'],
+  ['7/2024','私{わたし}の 母{はは}は 銀行{ぎんこう}（　　）はたらいています。',['で','が','へ','に'],'Nơi làm việc: 銀行で はたらく.'],
+  ['7/2024','私{わたし}は 新{あたら}しい カメラ（　　）ほしいです。',['が','で','か','に'],'〜が ほしい.'],
+  ['7/2024','きのう デパートに 行{い}きましたが、（　　）買{か}いませんでした。',['何{なに}も','何{なに}を','何{なに}か','何{なに}に'],'何も + phủ định: không mua gì.'],
+  ['7/2024','A食堂{しょくどう}の ラーメンは、大学{だいがく}の 食堂の ラーメンより（　　）おいしいです。',['ずっと','あまり','すぐ','いちばん'],'より ずっと: hơn nhiều.'],
+  ['7/2024','（店{みせ}で）「このペンは（　　）ですか。」「100円{えん}です。」',['いくら','いくつ','どれ','どうして'],'Hỏi giá: いくら.'],
+  ['7/2024','きのうの よる、（　　）前{まえ}に 本{ほん}を 読{よ}みました。',['ねる','ねて','ねた','ねている'],'Vる 前に (thể từ điển, dù câu ở quá khứ).'],
+  ['7/2024','「はやしさん、にもつが 多{おお}いですね。少{すこ}し（　　）。」「あ、すみません。おねがいします。」',['持{も}ちましょうか','持{も}っていませんか','持{も}たないでください','持{も}ちましたね'],'Đề nghị giúp: Vましょうか.'],
+  ['12/2025','リンさんは さくら大学{だいがく}（　　）りゅうがくせいです。',['の','へ','と','が'],'Du học sinh của trường: 大学の りゅうがくせい.'],
+  ['12/2025','私{わたし}は きょねん 日本{にほん}に 来{き}ました。来月{らいげつ}（　　）日本に います。',['まで','から','に','で'],'Ở đến tháng sau: 来月まで.'],
+  ['12/2025','「少{すこ}し 休{やす}んで、何{なに}（　　）飲{の}みませんか。」「いいですね。」',['か','は','を','に'],'何か: cái gì đó.'],
+  ['12/2025','この みかんは 6こ（　　）300円{えん}でした。',['で','に','の','を'],'Tổng giá: 6こで 300円.'],
+  ['12/2025','（タクシーの中{なか}で）「つぎの こうさてんを 左{ひだり}（　　）まがって ください。」',['へ','が','を','で'],'Hướng rẽ: 左へ (hoặc 左に) まがる.'],
+  ['12/2025','「たろうくんは、今{いま} いくつですか。」「（　　）です。」',['9さい','9時{じ}','9人{にん}','9年{ねん}'],'いくつ hỏi tuổi trẻ em → 9さい.'],
+  ['12/2025','「じゅぎょうが 始{はじ}まりますよ。私{わたし}は きょうしつに 行{い}きますね。」「あ、（　　）待{ま}って ください。いっしょに 行きましょう。」',['ちょっと','すぐ','よく','ずっと'],'ちょっと 待って: chờ một chút.'],
+  ['12/2025','ともだちの たんじょうびに（　　）プレゼントを 買{か}いました。',['あげる','もらう','くれる','する'],'Quà để tặng bạn: あげる プレゼント.'],
+  ['12/2025','あの えいがは ぜんぜん おもしろく（　　）。',['なかったです','でした','ありました','ではありませんでした'],'ぜんぜん + phủ định; Aい: おもしろくなかったです.'],
+];
+// Mondai 2 ★: [đề, phần trước, phần sau, các mảnh theo đúng thứ tự, vị trí ★ (1-4), nghĩa]
+const M2 = [
+  ['2010','A「会社{かいしゃ}','行{い}って いますか。」B「わたしは あるいて 行って います。」',['へ','は','何{なに}','で'],4,'Bạn đi đến công ty bằng gì?'],
+  ['2010','A「山下{やました}さんは？」B「となりの へやで','しています。」',['ギター','の','れんしゅう','を'],3,'Đang tập ghi-ta ở phòng bên.'],
+  ['2010','（店{みせ}で）「すみません。くだもの','か。」「こちらです。」',['は','どこ','に','あります'],3,'Hoa quả ở đâu ạ?'],
+  ['2010','「しゅくだいは ぜんぶ おわりましたか。」「いいえ、まだです。ここ','、さいごの もんだいが むずかしいです。」',['まで','は','かんたんでした','が'],3,'Đến đây thì dễ, nhưng câu cuối khó.'],
+  ['2013','こうえん','たくさん います。',['に','は','鳥{とり}','が'],3,'Ở công viên có nhiều chim.'],
+  ['2013','きょねんの','毎日{まいにち} かぶって います。',['たんじょうびに','兄{あに}に','もらった','ぼうしを'],3,'Ngày nào cũng đội chiếc mũ anh trai tặng vào sinh nhật năm ngoái.'],
+  ['2013','スパゲティが','ばんごはんを 食{た}べました。',['ゆうめいな','銀行{ぎんこう}の','近{ちか}くの','レストランで'],4,'Ăn tối ở nhà hàng nổi tiếng món mì Ý gần ngân hàng.'],
+  ['2013','（デパートで）「こちらの かばんは いかがですか。」「もっと','ありませんか。」',['小{ちい}さくて','色{いろ}が','明{あか}るい','のは'],3,'Có cái nào nhỏ hơn và màu sáng hơn không?'],
+  ['2018','「すみません、つぎの','まがってください。」',['しんごう','を','右{みぎ}','に'],4,'Rẽ phải ở đèn giao thông tiếp theo.'],
+  ['2018','私{わたし}は 日曜日{にちようび}に 兄{あに}','出{で}かけました。',['の','子{こ}ども','と','いっしょに'],3,'Chủ nhật tôi đi chơi cùng con của anh trai.'],
+  ['2018','きのう 買{か}った おかしは','でした。',['まるくて','色{いろ}','が','きれい'],3,'Bánh mua hôm qua tròn và màu đẹp.'],
+  ['2018','駅{えき}の','で ざっしを 買{か}いました。',['近{ちか}く','に','ある','本屋{ほんや}'],3,'Mua tạp chí ở hiệu sách gần ga.'],
+  ['2021','この','とき べんりです。',['かばんは','かるくて','じょうぶだから','りょこうの'],2,'Cái túi này nhẹ và bền nên tiện khi đi du lịch.'],
+  ['2021','れいぞうこの','3本{ぼん} あります。',['中{なか}','に','ぎゅうにゅう','が'],3,'Trong tủ lạnh có 3 chai sữa.'],
+  ['2021','たんじょうびには','ですか。',['どんな','プレゼント','が','ほしい'],3,'Sinh nhật bạn muốn quà gì?'],
+  ['2021','きのう 山下{やました}さん','いえに 行{い}きました。',['と','いっしょに','もりさん','の'],4,'Hôm qua tôi cùng Yamashita đến nhà Mori.'],
+  ['7/2024','わたしは たんじょうびに','使{つか}って います。',['そふが','くれた','カメラを','毎日{まいにち}'],2,'Ngày nào tôi cũng dùng chiếc máy ảnh ông tặng vào sinh nhật.'],
+  ['7/2024','今年{ことし}の 夏{なつ}','山{やま}に いきます。',['は','海{うみ}','では','なくて'],3,'Hè năm nay không đi biển mà đi núi.'],
+  ['7/2024','私{わたし}は 毎朝{まいあさ} へやを','でます。',['そうじして','から','家{いえ}','を'],3,'Mỗi sáng tôi dọn phòng rồi mới ra khỏi nhà.'],
+  ['12/2025','私{わたし}は','の れんしゅうを して います。',['1週間{しゅうかん}','に','2回{かい}','ギター'],2,'Tôi tập ghi-ta một tuần 2 lần.'],
+  ['12/2025','「南中山駅{みなみなかやまえき}と 北中山駅{きたなかやまえき}','ですか。」',['と','どちら','が','近{ちか}い'],3,'Ga Minami-Nakayama và ga Kita-Nakayama, ga nào gần hơn?'],
+  ['12/2025','今日{きょう}の 昼{ひる}ごはんは','で 食{た}べました。',['ピザ','が','おいしい','レストラン'],4,'Bữa trưa nay ăn ở nhà hàng có pizza ngon.'],
+  ['12/2025','私{わたし}は 毎朝{まいあさ} 8時{じ}に 家{いえ}','に 着{つ}きます。',['を','出{で}て','9時{じ}ごろ','会社{かいしゃ}'],3,'Sáng 8 giờ ra khỏi nhà, khoảng 9 giờ đến công ty.'],
+];
+const TIPS = {
+  ghi: 'Đọc lướt bảng này 10 phút, rồi sang phần 1 và 2. Chỗ <b>in đậm</b> là chỗ đề hay hỏi.',
+  m1: '<b>Mondai 1:</b> đọc cả câu, tìm từ "chìa khoá" trước khi chọn: động từ đi với trợ từ nào (会う→に, 出る→を, ほしい→が), có phủ định không (あまり, 何も, ぜんぜん), là quá khứ hay tương lai.',
+  m2: '<b>Mondai 2 ★:</b> ghép đúng cả 4 mảnh trước, viết thứ tự ra giấy (ví dụ 3-2-4-1), <b>rồi mới</b> chọn mảnh ở ô ★. Làm xong sẽ thấy cả câu đúng.',
+};
+
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = 'n5-on-ngu-phap';
+let store = { m1: {}, m2: {}, set: 'm1' };
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+let cur = store.set || 'm1', onlyWrong = false, session = {};
+
+function card(id, n, tag, stemHtml, opts, ansHtml, extra) {
+  const prev = store[cur][id];
+  return '<section class="q" data-id="' + id + '"><div class="tag">Câu ' + n + ' · ' + esc(tag) +
+    (prev === false ? ' · lần trước: sai' : prev === true ? ' · lần trước: đúng' : '') + '</div>' +
+    '<p class="stem" lang="ja">' + stemHtml + '</p><div class="opts">' +
+    opts.map((o, k) => '<button class="opt" data-ok="' + (o[1] ? 1 : 0) + '" lang="ja"><b>' + (k + 1) + '</b>' + o[0] + '</button>').join('') +
+    '</div><div class="fb"><b class="res"></b> Đáp án: <span lang="ja">' + ansHtml + '</span>' + extra + '</div></section>';
+}
+function build() {
+  session = {};
+  document.querySelectorAll('.tabs .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === cur)));
+  document.getElementById('tip').innerHTML = TIPS[cur];
+  const ghi = cur === 'ghi';
+  document.getElementById('ghibox').hidden = !ghi;
+  document.getElementById('qbar').hidden = ghi;
+  document.getElementById('qbar2').hidden = ghi;
+  const box = document.getElementById('quizbox');
+  if (ghi) { box.innerHTML = ''; return; }
+  const src = cur === 'm1' ? M1 : M2;
+  const list = src.map((q, i) => [q, String(i)]).filter(([q, id]) => !onlyWrong || store[cur][id] === false);
+  box.innerHTML = list.length ? list.map(([q, id], n) => {
+    if (cur === 'm1') {
+      const parts = q[2][0].split('／');
+      let filled = q[1]; parts.forEach((p) => { filled = filled.replace('（　　）', '【' + p + '】'); });
+      return card(id, n + 1, q[0], R(q[1]), shuffle(q[2].map((o, k) => [R(o), k === 0])), R(q[2][0]),
+        '<span class="full">' + R(filled) + '</span><span class="ex">' + esc(q[3]) + '</span>');
+    }
+    const [tag, pre, post, parts, star, vi] = q;
+    const slots = [1, 2, 3, 4].map((k) => '<span class="slot' + (k === star ? ' star' : '') + '">' + (k === star ? '★' : '&nbsp;') + '</span>').join('');
+    const order = shuffle(parts.map((p, k) => [p, k]));
+    const nums = parts.map((p) => order.findIndex((o) => o[0] === p) + 1).join(' - ');
+    const full = R(pre) + ' <b>' + parts.map((p, k) => (k + 1 === star ? '<u>' + R(p) + '</u>' : R(p))).join(' ') + '</b> ' + R(post);
+    return card(id, n + 1, tag, R(pre) + ' ' + slots + ' ' + R(post), order.map((o) => [R(o[0]), o[1] + 1 === star]), R(parts[star - 1]),
+      '<span class="full">' + full + '</span><span class="ex">Thứ tự đúng theo số đáp án: ' + nums + '. ' + esc(vi) + '</span>');
+  }).join('') : '<p class="note">Không còn câu sai trong phần này. Giỏi lắm!</p>';
+  score();
+}
+function score() {
+  const total = document.querySelectorAll('#quizbox .q').length;
+  const vals = Object.values(session), ok = vals.filter(Boolean).length;
+  const wrong = Object.values(store[cur] || {}).filter((v) => v === false).length;
+  document.getElementById('score').textContent = 'Đã làm ' + vals.length + '/' + total + ' · đúng ' + ok + ' · còn ' + wrong + ' câu đang sai';
+}
+document.getElementById('quizbox').addEventListener('click', (e) => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  const sec = b.closest('.q'); if (sec.classList.contains('done')) return;
+  const good = b.dataset.ok === '1';
+  sec.classList.add('done');
+  sec.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (o.dataset.ok === '1') o.classList.add('good'); });
+  if (!good) b.classList.add('wrong');
+  const fb = sec.querySelector('.fb'); fb.classList.toggle('bad', !good);
+  fb.querySelector('.res').textContent = good ? 'Đúng.' : 'Chưa đúng.';
+  session[sec.dataset.id] = good; store[cur][sec.dataset.id] = good; save(); score();
+});
+document.querySelector('.tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-set]'); if (!b) return;
+  cur = b.dataset.set; store.set = cur; save(); build();
+});
+document.getElementById('onlyWrong').addEventListener('click', (e) => { onlyWrong = !onlyWrong; e.currentTarget.setAttribute('aria-pressed', String(onlyWrong)); build(); });
+const again = () => { build(); window.scrollTo(0, 0); };
+document.getElementById('reset').addEventListener('click', again);
+document.getElementById('reset2').addEventListener('click', again);
+build();
+</script>
+</body>
+</html>
