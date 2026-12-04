@@ -17,10 +17,13 @@
   const sharedK = (a, b) => { const cb = kanjiIn(b); return kanjiIn(a).filter((c) => cb.indexOf(c) >= 0).length; };
   const firstRd = (r) => r.split('/')[0].replace(/\s/g, '');
 
-  let st = Object.assign({ chars: [], mode: 'learn' }, JP.load(KEY, {}));
+  let st = Object.assign({ chars: [], mode: 'learn', off: [] }, JP.load(KEY, {}));
+  if (!Array.isArray(st.off)) st.off = [];
   let idx = 0, quiz = null, run = null, qopts = null;
 
   function chars() { return st.chars.map((c) => JP.kanjiBy[c]).filter(Boolean); }
+  // chữ được chọn để ôn nhanh (bỏ các chữ người học đã tắt)
+  function picked() { return chars().filter((e) => st.off.indexOf(e.k) < 0); }
 
   // ===== bước 1: học =====
   function chips(active) {
@@ -102,11 +105,20 @@
       answer: opts.indexOf(item), right: item[field], explain: expl,
     });
   }
+  function setList(list) {
+    run.list = list; run.set = {};
+    list.forEach((e) => {
+      run.set[e.k] = true;
+      if (!run.s[e.k]) run.s[e.k] = { streak: 0, asked: Math.floor(Math.random() * 3), wrong: 0, done: false };
+    });
+  }
   function startRun(list) {
-    run = { set: {}, s: {}, last: null, list };
-    list.forEach((e) => { run.set[e.k] = true; run.s[e.k] = { streak: 0, asked: Math.floor(Math.random() * 3), wrong: 0, done: false }; });
+    run = { set: {}, s: {}, last: null, cur: null, list: [] };
+    setList(list);
   }
   function nextQ() {
+    run.cur = null;
+    if (!run.list.length) { qopts.empty = 'Chưa chọn chữ nào. Bấm vào chữ ở trên để chọn chữ muốn ôn.'; return null; }
     const pend = run.list.filter((e) => run.s[e.k].streak < NEED);
     if (!pend.length) { qopts.empty = summary(); return null; }
     let cand = pend.filter((e) => e.k !== run.last);
@@ -115,7 +127,7 @@
     const hard = cand.filter((e) => run.s[e.k].streak === 0 && run.s[e.k].wrong > 0);
     const from = hard.length && Math.random() < 0.6 ? hard : cand;
     const e = from[Math.floor(Math.random() * from.length)];
-    run.last = e.k;
+    run.last = e.k; run.cur = e.k;
     const q = makeQ(e);
     if (q.answer < 0 || q.options.length < 2) return nextQ();
     return q;
@@ -124,12 +136,17 @@
     const el = $('dr-prog');
     if (!el || !run) return;
     const n = run.list.filter((e) => run.s[e.k].streak >= NEED).length;
-    el.innerHTML = '<p class="drill-count">Đã nhớ <b>' + n + '</b> trên ' + run.list.length + ' chữ. Mỗi chữ cần đúng ' + NEED + ' lần.</p><div class="drill-chips">' +
-      run.list.map((e) => {
+    const all = chars();
+    el.innerHTML = '<p class="drill-count">Bấm vào chữ để chọn hoặc bỏ chữ muốn ôn. Đang ôn <b>' + run.list.length + '</b> trên ' + all.length +
+      ' chữ, đã nhớ <b>' + n + '</b>. Mỗi chữ cần đúng ' + NEED + ' lần.</p><div class="drill-chips">' +
+      all.map((e) => {
         const s = run.s[e.k];
-        const cls = s.streak >= NEED ? 'is-ok' : s.wrong && s.streak === 0 ? 'is-ng' : s.streak ? 'is-half' : '';
-        return '<span class="drill-chip ' + cls + '" lang="ja">' + esc(e.k) + '</span>';
-      }).join('') + '</div>';
+        const on = !!run.set[e.k];
+        const cls = !on ? 'is-off' : s.streak >= NEED ? 'is-ok' : s.wrong && s.streak === 0 ? 'is-ng' : s.streak ? 'is-half' : '';
+        return '<button class="drill-chip pick-chip ' + cls + '" data-k="' + esc(e.k) + '" lang="ja" aria-pressed="' + on + '" title="' +
+          (on ? 'Bấm để bỏ chữ này' : 'Bấm để ôn chữ này') + '">' + esc(e.k) + '</button>';
+      }).join('') + '</div><div class="row pick-row"><button class="btn" data-dr="pick-all">Chọn hết</button><button class="btn" data-dr="pick-none">Bỏ hết</button>' +
+      (Object.keys(run.s).some((k) => run.s[k].wrong > 0) ? '<button class="btn" data-dr="pick-bad">Chỉ chữ từng sai</button>' : '') + '</div>';
   }
   function summary() {
     const bad = run.list.filter((e) => run.s[e.k].wrong > 0);
@@ -138,13 +155,20 @@
         ? '<p>Chữ từng sai: <b lang="ja">' + bad.map((e) => esc(e.k)).join(' ') + '</b>. Viết lại các chữ này ra giấy và đọc to từ ví dụ.</p>'
         : '<p>Không sai chữ nào. Tốt lắm.</p>') +
       '<div class="row">' + (bad.length ? '<button class="btn btn-solid" data-dr="again-bad">Ôn lại chữ sai</button>' : '') +
-      '<button class="btn" data-dr="again-all">Ôn lại cả nhóm</button><button class="btn" data-dr="to-learn">Xem lại từng chữ</button><button class="btn btn-solid" data-dr="back">Về kế hoạch</button></div></div>';
+      '<button class="btn" data-dr="again-pick">Ôn lại các chữ này</button><button class="btn" data-dr="again-all">Ôn lại cả nhóm</button><button class="btn" data-dr="to-learn">Xem lại từng chữ</button><button class="btn btn-solid" data-dr="back">Về kế hoạch</button></div></div>';
   }
-  function showQuiz(list) {
+  // đổi danh sách chữ đang ôn mà vẫn giữ tiến độ các chữ còn lại
+  function applyPick() {
+    JP.store(KEY, st);
+    setList(picked());
+    progress();
+    if (!run.cur || !run.set[run.cur]) quiz.next();
+  }
+  function showQuiz() {
     if (quiz) quiz.active = false;
     $('dr-body').innerHTML = '<div id="dr-prog"></div><div class="group tool-row">' + JP.autoPick() + '</div><div id="dr-quiz"></div>';
     JP.bindAuto($('dr-body'));
-    startRun(list || chars());
+    startRun(picked());
     qopts = {
       next: nextQ,
       empty: '',
@@ -182,6 +206,13 @@
     if (say) { JP.say(say.dataset.say); return; }
     const mode = ev.target.closest('.mode');
     if (mode) { setMode(mode.dataset.mode); return; }
+    const pk = ev.target.closest('button.pick-chip');
+    if (pk) {
+      const k = pk.dataset.k, i = st.off.indexOf(k);
+      if (i >= 0) st.off.splice(i, 1); else st.off.push(k);
+      applyPick();
+      return;
+    }
     const chip = ev.target.closest('button.drill-chip');
     if (chip) { idx = +chip.dataset.i; showLearn(); return; }
     const b = ev.target.closest('[data-dr]');
@@ -192,8 +223,12 @@
     else if (a === 'next') { idx = Math.min(l.length - 1, idx + 1); showLearn(); }
     else if (a === 'to-quiz') setMode('quiz');
     else if (a === 'to-learn') { idx = 0; setMode('learn'); }
-    else if (a === 'again-all') { showQuiz(); }
-    else if (a === 'again-bad') { showQuiz(run.list.filter((e) => run.s[e.k].wrong > 0)); }
+    else if (a === 'again-all') { st.off = []; JP.store(KEY, st); showQuiz(); }
+    else if (a === 'again-pick') { showQuiz(); }
+    else if (a === 'again-bad') { const bad = run.list.filter((e) => run.s[e.k].wrong > 0).map((e) => e.k); st.off = l.map((e) => e.k).filter((k) => bad.indexOf(k) < 0); JP.store(KEY, st); showQuiz(); }
+    else if (a === 'pick-all') { st.off = []; applyPick(); }
+    else if (a === 'pick-none') { st.off = l.map((e) => e.k); applyPick(); }
+    else if (a === 'pick-bad') { st.off = l.map((e) => e.k).filter((k) => !(run.s[k] && run.s[k].wrong > 0)); applyPick(); }
     else if (a === 'pad') { JP.kanjiView.open(l[idx].k); JP.go('kanji'); }
   });
   JP.on('key', (ev) => {
@@ -205,7 +240,7 @@
 
   JP.drill = {
     open(list, mode) {
-      st = { chars: Array.from(new Set(list)).filter((c) => JP.kanjiBy[c]), mode: mode || 'learn' };
+      st = { chars: Array.from(new Set(list)).filter((c) => JP.kanjiBy[c]), mode: mode || 'learn', off: [] };
       idx = 0; JP.store(KEY, st);
       JP.go('drill');
     },

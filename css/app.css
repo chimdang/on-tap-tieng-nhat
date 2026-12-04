@@ -576,6 +576,8 @@ button.drill-chip { cursor: pointer; }
 .drill-chip.is-ok { background: #d8f3e2; border-color: #2fbf6c; }
 .drill-chip.is-half { background: #fff5d6; border-color: #e0b13a; }
 .drill-chip.is-ng { background: #fde1e1; border-color: #d65a5a; }
+.drill-chip.is-off { opacity: .4; border-style: dashed; }
+.pick-row { flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
 .drill-big .ghost { color: var(--ink); }
 .drill-count { margin: 0 0 8px; color: var(--ink-2); }
 .drill-tip { margin-top: 22px; color: var(--ink-2); }
