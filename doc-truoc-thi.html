@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc trước khi thi N5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f5; --card:#ffffff; --ink:#1d2b22; --muted:#5d6b62; --line:#dde5df;
+  --accent:#2f8f5b; --accent-soft:#e3f3ea; --rt:#2f8f5b;
+  --bad:#c0392b; --bad-soft:#fbe9e7; --warn-soft:#fff6dd;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+    --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+    --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121814; --card:#1b231e; --ink:#e7efe9; --muted:#9aaba0; --line:#2c3830;
+  --accent:#5cc48b; --accent-soft:#1f3a2a; --rt:#7fd6a5;
+  --bad:#ff8a7a; --bad-soft:#3a2020; --warn-soft:#332b14;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+a{color:var(--accent)}
+h1{font-size:1.4rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:34px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 12px}
+.note{color:var(--muted);font-size:.92rem;margin:4px 0 10px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav.toc a,.chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.plan li{margin:4px 0}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.tablewrap{overflow-x:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap;font-weight:700;color:var(--accent)}
+td .jp{font-size:1.02rem}
+.weak{color:var(--bad);font-weight:600}
+.yr{color:var(--muted);font-size:.82rem}
+.trap{display:grid;grid-template-columns:1fr;gap:8px}
+.trap .card{margin:0}
+.trap b{display:block;margin-bottom:2px}
+.ok{color:var(--accent);font-weight:700}
+.no{color:var(--bad);text-decoration:line-through}
+/* danh sách từ */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}
+.w{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.w .t{font-family:"Noto Sans JP",sans-serif;font-size:1.15rem;font-weight:500}
+.w .r{font-family:"Noto Sans JP",sans-serif;color:var(--rt);font-size:.9rem}
+.w .m{font-size:.88rem;color:var(--muted)}
+body.hidemean .w .m, body.hidemean .w .r{visibility:hidden}
+body.hidemean .w.show .m, body.hidemean .w.show .r{visibility:visible}
+.w{cursor:pointer}
+/* quiz */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.score{font-weight:600}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.q .tag{font-size:.8rem;color:var(--muted)}
+.stem{font-family:"Noto Sans JP",sans-serif;font-size:1.25rem;line-height:2.1;margin:2px 0 6px}
+.stem u{text-decoration-thickness:2px;text-underline-offset:5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font-family:"Noto Sans JP",sans-serif;font-size:1.08rem;line-height:1.9;text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;min-width:0}
+.opt b{display:inline-block;width:1.5em;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-size:.9rem}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{display:none;margin-top:8px;border-left:3px solid var(--accent);padding:3px 0 3px 10px;font-size:.93rem}
+.fb.bad{border-color:var(--bad)}
+.q.done .fb{display:block}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.stem{font-size:1.12rem}}
+</style>
+<style>
+.toc2{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.toc2 a{font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;text-decoration:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}
+.box h3{margin:4px 0 8px;color:var(--accent)}
+.jp,td.p{font-family:"Noto Sans JP",sans-serif}
+ruby rt{font-size:.55em;color:var(--rt)}
+td.p{font-weight:700;color:var(--accent);white-space:nowrap;font-size:1.05rem}
+td{line-height:1.9}
+.ex{font-family:"Noto Sans JP",sans-serif}
+.y{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.me{background:var(--bad-soft);border-left:4px solid var(--bad);border-radius:10px;padding:8px 14px;margin:10px 0}
+.me b{color:var(--bad)}
+.good{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:8px 14px;margin:10px 0}
+ul,ol{padding-left:1.3em;margin:6px 0}
+li{margin:5px 0;line-height:1.8}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.pair{grid-template-columns:1fr} td{font-size:.95rem} .box td{display:block;padding:2px 4px 8px} .box td.p{padding:10px 4px 0;border-bottom:0} .box{padding:8px 12px}}
+@media print{.toc2{display:none} .box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <p style="margin:0 0 6px"><a href="./">← Về trang ôn tiếng Nhật</a> · <a href="on-ngu-phap.html">Ôn ngữ pháp</a> · <a href="on-tu-vung.html">Ôn từ vựng</a></p>
+  <h1>Đọc trước khi thi N5</h1>
+  <p class="sub">Tổng hợp trợ từ, ngữ pháp và mẹo làm bài từ 9 đề (2010, 2013, 2018, 2021, 7/2024, 7/2025, 12/2025, 7/2026, N5-01) và tài liệu "Mẹo thi JLPT N5" trong Drive. Ví dụ in nghiêng nhỏ là năm câu đó đã ra.</p>
+
+  <nav class="toc2">
+    <a href="#loi">1. Lỗi của bạn</a>
+    <a href="#trotu">2. Trợ từ</a>
+    <a href="#dongtu">3. Động từ + trợ từ</a>
+    <a href="#mau">4. Mẫu câu</a>
+    <a href="#hoi">5. Từ để hỏi, こそあど</a>
+    <a href="#tinhtu">6. Chia tính từ</a>
+    <a href="#meo">7. Mẹo từng phần</a>
+    <a href="#nghe">8. Câu chào (nghe)</a>
+  </nav>
+
+  <h2 id="loi">1. Lỗi bạn hay mắc (đọc kỹ nhất)</h2>
+  <div class="me"><b>★ sắp xếp:</b> bạn hay chọn luôn mảnh thứ 1 hoặc 2. Luôn viết đủ 4 số ra giấy (ví dụ 3-1-4-2) rồi mới nhìn ô ★ ở vị trí nào.</div>
+  <div class="me"><b>しか + phủ định:</b> <span class="jp">100<ruby>円<rt>えん</rt></ruby><b>しか</b> あり<b>ません</b></span> = chỉ có 100 yên. Thấy しか là câu phải phủ định.</div>
+  <div class="me"><b>Tự động từ đi với が:</b> <span class="jp">まど<b>が</b> あく</span> (cửa sổ mở ra) ↔ <span class="jp">まど<b>を</b> あける</span> (ai đó mở cửa). Xem cặp ở mục 3.</div>
+  <div class="me"><b>AもBも:</b> <span class="jp">りんご<b>も</b> みかん<b>も</b> <ruby>好<rt>す</rt></ruby>きです</span> = thích cả táo lẫn quýt. <span class="jp">だれ<b>も</b> い<b>ません</b></span> = không có ai.</div>
+  <div class="me"><b><ruby>何<rt>なに</rt></ruby>で:</b> <span class="jp"><ruby>何<rt>なに</rt></ruby>で <ruby>行<rt>い</rt></ruby>きますか</span> = đi bằng gì (phương tiện). <span class="jp"><ruby>何<rt>なん</rt></ruby>で</span> trong hội thoại cũng có nghĩa "tại sao".</div>
+  <div class="me"><b>ましょうか ≠ ませんか:</b> <span class="jp"><ruby>持<rt>も</rt></ruby>ち<b>ましょうか</b></span> = để tôi cầm giúp nhé (đề nghị giúp). <span class="jp"><ruby>行<rt>い</rt></ruby>き<b>ませんか</b></span> = đi cùng không? (mời).</div>
+  <div class="me"><b>が nghĩa là "nhưng":</b> <span class="jp"><ruby>寒<rt>さむ</rt></ruby>いです<b>が</b>、<ruby>元気<rt>げんき</rt></ruby>です</span> = lạnh nhưng khoẻ. Đứng sau です/ます thì thường là "nhưng".</div>
+  <div class="me"><b>Kanji bạn từng sai:</b> <span class="jp"><ruby>車<rt>くるま</rt></ruby> <ruby>火<rt>か</rt></ruby>(よう<ruby>日<rt>び</rt></ruby>) <ruby>南<rt>みなみ</rt></ruby> <ruby>言<rt>い</rt></ruby>う <ruby>半分<rt>はんぶん</rt></ruby> <ruby>五分<rt>ごふん</rt></ruby> <ruby>空<rt>そら</rt></ruby> <ruby>読<rt>よ</rt></ruby>む <ruby>目<rt>め</rt></ruby> <ruby>英語<rt>えいご</rt></ruby> <ruby>来<rt>こ</rt></ruby>ない <ruby>入<rt>はい</rt></ruby>る <ruby>左<rt>ひだり</rt></ruby> <ruby>毎月<rt>まいつき</rt></ruby> <ruby>八時<rt>はちじ</rt></ruby></span>. Nhìn lại một lượt.</div>
+
+  <h2 id="trotu">2. Trợ từ</h2>
+  <div class="box"><table>
+    <tr><td class="p">は</td><td>Chủ đề câu: <span class="ex"><ruby>私<rt>わたし</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby>です</span>. Đối chiếu hai việc: <span class="ex">きのう<b>は</b> <ruby>寒<rt>さむ</rt></ruby>かったですが、<ruby>今日<rt>きょう</rt></ruby><b>は</b> <ruby>寒<rt>さむ</rt></ruby>くないです</span> <span class="y">2018</span>. Trong câu phủ định: <span class="ex">テスト<b>は</b> ありません</span> <span class="y">2013</span>. Ngày bận <b>thì</b> không nấu: <span class="ex">いそがしい <ruby>日<rt>ひ</rt></ruby><b>は</b> しません</span> <span class="y">2021</span></td></tr>
+    <tr><td class="p">が</td><td>Đi với: ある/いる, <ruby>好<rt>す</rt></ruby>き/きらい, じょうず/へた, わかる, ほしい, できる, Vたい (<span class="ex">カメラ<b>が</b> ほしい</span> <span class="y">7/2024</span>). Câu "A thì B…": <span class="ex">にわ<b>が</b> <ruby>広<rt>ひろ</rt></ruby>い</span> <span class="y">2013</span>. Người làm trong cụm bổ nghĩa: <span class="ex"><ruby>父<rt>ちち</rt></ruby><b>が</b> <ruby>作<rt>つく</rt></ruby>った ほんだな</span> <span class="y">2018</span>. Sau từ để hỏi làm chủ ngữ: <span class="ex">だれ<b>が</b> <ruby>来<rt>き</rt></ruby>ましたか / どれ<b>が</b> いいですか</span>. Nghĩa "nhưng" sau です/ます</td></tr>
+    <tr><td class="p">を</td><td>Tân ngữ: <span class="ex">シャワー<b>を</b> あびる</span> <span class="y">2021</span>. Rời khỏi: <span class="ex"><ruby>家<rt>いえ</rt></ruby><b>を</b> <ruby>出<rt>で</rt></ruby>る</span> <span class="y">2018</span>, <span class="ex">バス<b>を</b> おりる</span>. Đi qua, đi dọc: <span class="ex">みち<b>を</b> わたる, こうえん<b>を</b> さんぽする, かど<b>を</b> まがる</span></td></tr>
+    <tr><td class="p">に</td><td>Mốc thời gian có số: <span class="ex">7<ruby>時<rt>じ</rt></ruby><b>に</b>, <ruby>日曜日<rt>にちようび</rt></ruby><b>に</b></span> (きのう, あした, <ruby>毎朝<rt>まいあさ</rt></ruby> thì KHÔNG có に). Nơi tồn tại: <span class="ex">つくえの <ruby>上<rt>うえ</rt></ruby><b>に</b> あります</span>. Đích đến: <span class="ex"><ruby>学校<rt>がっこう</rt></ruby><b>に</b> <ruby>行<rt>い</rt></ruby>く</span>. Đối tượng: <span class="ex"><ruby>先生<rt>せんせい</rt></ruby><b>に</b> <ruby>会<rt>あ</rt></ruby>う</span> <span class="y">2018, 2021</span>, <span class="ex"><ruby>兄<rt>あに</rt></ruby><b>に</b> もらう</span> <span class="y">2010</span>. Rẽ: <span class="ex"><ruby>右<rt>みぎ</rt></ruby><b>に</b> まがる</span> <span class="y">2010</span>. Tần suất: <span class="ex"><ruby>一<rt>いっ</rt></ruby>か<ruby>月<rt>げつ</rt></ruby><b>に</b> 2<ruby>回<rt>かい</rt></ruby></span> <span class="y">7/2024</span>. Mục đích: <span class="ex">コーヒーを <ruby>飲<rt>の</rt></ruby>み<b>に</b> <ruby>行<rt>い</rt></ruby>く</span></td></tr>
+    <tr><td class="p">へ</td><td>Hướng đi (gần giống に): <span class="ex"><ruby>国<rt>くに</rt></ruby><b>へ</b> <ruby>帰<rt>かえ</rt></ruby>る, <ruby>左<rt>ひだり</rt></ruby><b>へ</b> まがる</span> <span class="y">12/2025</span></td></tr>
+    <tr><td class="p">で</td><td>Nơi diễn ra hành động: <span class="ex"><ruby>銀行<rt>ぎんこう</rt></ruby><b>で</b> はたらく</span> <span class="y">7/2024</span>. Phương tiện, dụng cụ: <span class="ex">ひこうき<b>で</b>, ナイフ<b>で</b> きる</span> <span class="y">2018</span>. Một mình: <span class="ex">ひとり<b>で</b></span> <span class="y">2010</span>. Tổng cộng: <span class="ex"><ruby>五<rt>いつ</rt></ruby>つ<b>で</b> 1000<ruby>円<rt>えん</rt></ruby></span> <span class="y">2018, 12/2025</span>. Nối tính từ な / danh từ: <span class="ex">きれい<b>で</b>、<ruby>静<rt>しず</rt></ruby>かです</span> <span class="y">2018</span>. Trong phạm vi: <span class="ex">クラス<b>で</b> いちばん</span></td></tr>
+    <tr><td class="p">と</td><td>Và (liệt kê đủ): <span class="ex"><ruby>弟<rt>おとうと</rt></ruby><b>と</b> <ruby>妹<rt>いもうと</rt></ruby></span> <span class="y">2010</span>. Cùng với: <span class="ex"><ruby>友達<rt>ともだち</rt></ruby><b>と</b> <ruby>行<rt>い</rt></ruby>く</span>. So sánh: <span class="ex">コーヒー<b>と</b> こうちゃ<b>と</b> どちらが</span> <span class="y">2013</span></td></tr>
+    <tr><td class="p">や〜など</td><td>Liệt kê vài cái, không hết: <span class="ex">かばん<b>や</b> くつ<b>など</b></span> <span class="y">2018</span>, <span class="ex">みかんや りんご<b>など</b></span> <span class="y">2013</span></td></tr>
+    <tr><td class="p">も</td><td>Cũng: <span class="ex"><ruby>田中<rt>たなか</rt></ruby>さん<b>も</b> <ruby>来<rt>き</rt></ruby>て ください</span> <span class="y">2010</span>. Cả A cả B: <span class="ex">A<b>も</b> B<b>も</b></span>. Từ để hỏi + も + phủ định: <span class="ex"><ruby>何<rt>なに</rt></ruby><b>も</b> <ruby>買<rt>か</rt></ruby>いませんでした</span> <span class="y">7/2024</span>, <span class="ex">だれも, どこへも</span></td></tr>
+    <tr><td class="p">か</td><td>Câu hỏi. Từ để hỏi + か = "… nào đó": <span class="ex"><ruby>何<rt>なに</rt></ruby><b>か</b> <ruby>飲<rt>の</rt></ruby>みませんか</span> <span class="y">2013, 12/2025</span>, <span class="ex">どこ<b>か</b>へ <ruby>行<rt>い</rt></ruby>きましたか</span>. Hoặc: <span class="ex">A<b>か</b> B</span></td></tr>
+    <tr><td class="p">の</td><td>Của, thuộc: <span class="ex"><ruby>日本<rt>にほん</rt></ruby><b>の</b> ラーメン</span> <span class="y">2010</span>, <span class="ex">さくら<ruby>大学<rt>だいがく</rt></ruby><b>の</b> りゅうがくせい</span> <span class="y">12/2025</span>. Thay danh từ: <span class="ex"><ruby>山田<rt>やまだ</rt></ruby>さん<b>の</b>です</span> <span class="y">2010</span>. Số lượng + の + N: <span class="ex"><ruby>二<rt>に</rt></ruby>ひき<b>の</b> ねこ</span> <span class="y">2013</span></td></tr>
+    <tr><td class="p">から / まで</td><td>Từ / đến: <span class="ex">9<ruby>時<rt>じ</rt></ruby><b>から</b> 5<ruby>時<rt>じ</rt></ruby><b>まで</b></span>. Từ đâu vào: <span class="ex">まど<b>から</b> <ruby>入<rt>はい</rt></ruby>る</span> <span class="y">2021</span>. Đến tận khi: <span class="ex"><ruby>来月<rt>らいげつ</rt></ruby><b>まで</b> いる</span> <span class="y">12/2025</span>. <b>から</b> sau câu = vì: <span class="ex">さむい<b>から</b></span>. Vて<b>から</b> = sau khi</td></tr>
+    <tr><td class="p">より</td><td>Hơn: <span class="ex"><ruby>母<rt>はは</rt></ruby>は <ruby>父<rt>ちち</rt></ruby><b>より</b> 5さい わかい</span> <span class="y">2010</span>, <span class="ex">〜より ずっと おいしい</span> <span class="y">7/2024</span></td></tr>
+    <tr><td class="p">ぐらい / ごろ</td><td><b>ぐらい</b> = khoảng (lượng, độ dài): <span class="ex">30<ruby>分<rt>ぷん</rt></ruby><b>ぐらい</b> かかります</span> <span class="y">2021</span>, <span class="ex">1000<ruby>円<rt>えん</rt></ruby><b>ぐらい</b></span> <span class="y">2010</span>. <b>ごろ</b> = khoảng (mốc giờ): <span class="ex">7<ruby>時<rt>じ</rt></ruby><b>ごろ</b></span></td></tr>
+    <tr><td class="p">しか / だけ</td><td><b>しか</b> + phủ định = chỉ: <span class="ex">1つ<b>しか</b> ありません</span>. <b>だけ</b> + khẳng định = chỉ: <span class="ex">1つ<b>だけ</b> あります</span></td></tr>
+    <tr><td class="p">ね / よ</td><td><b>ね</b>: nhỉ (người nghe cũng biết). <b>よ</b>: đấy (báo cho người nghe điều họ chưa biết)</td></tr>
+  </table></div>
+  <div class="pair">
+    <div class="good"><b>に hay で?</b> Có/ở (ある, いる, <ruby>住<rt>す</rt></ruby>む) → <b>に</b>. Làm gì đó ở đâu (<ruby>食<rt>た</rt></ruby>べる, はたらく, べんきょうする) → <b>で</b>.</div>
+    <div class="good"><b>は hay が?</b> Từ để hỏi làm chủ ngữ → <b>が</b> (だれが). Trả lời câu đó cũng dùng <b>が</b>. Nói về chủ đề → <b>は</b>.</div>
+  </div>
+
+  <h2 id="dongtu">3. Động từ đi với trợ từ nào</h2>
+  <div class="box"><table>
+    <tr><td class="p">に</td><td class="ex"><ruby>会<rt>あ</rt></ruby>う · <ruby>乗<rt>の</rt></ruby>る · <ruby>入<rt>はい</rt></ruby>る · <ruby>着<rt>つ</rt></ruby>く · <ruby>住<rt>す</rt></ruby>む · つとめる · <ruby>電話<rt>でんわ</rt></ruby>する · <ruby>聞<rt>き</rt></ruby>く (hỏi ai) · <ruby>習<rt>なら</rt></ruby>う (học ai) · <ruby>教<rt>おし</rt></ruby>える (dạy ai) · あげる / もらう · かす / かりる · なる · すわる · <ruby>書<rt>か</rt></ruby>く (vào đâu)</td></tr>
+    <tr><td class="p">を</td><td class="ex"><ruby>出<rt>で</rt></ruby>る · おりる · わたる · まがる (góc phố) · さんぽする (ở đâu) · あびる (シャワー) · <ruby>休<rt>やす</rt></ruby>む (<ruby>学校<rt>がっこう</rt></ruby>を)</td></tr>
+    <tr><td class="p">で</td><td class="ex">はたらく · <ruby>買<rt>か</rt></ruby>う · <ruby>食<rt>た</rt></ruby>べる · あそぶ · まつ (ở đâu) · <ruby>作<rt>つく</rt></ruby>る (bằng gì)</td></tr>
+    <tr><td class="p">が</td><td class="ex">ある · いる · わかる · できる · ほしい · <ruby>好<rt>す</rt></ruby>き · じょうず · かかる (<ruby>時間<rt>じかん</rt></ruby>が) · ふる (<ruby>雨<rt>あめ</rt></ruby>が) · ふく (かぜが)</td></tr>
+  </table></div>
+  <div class="box"><h3>Cặp tự động từ (が) / tha động từ (を)</h3><table>
+    <tr><td class="p">あく / あける</td><td class="ex">ドア<b>が</b> あく / ドア<b>を</b> あける (mở)</td></tr>
+    <tr><td class="p">しまる / しめる</td><td class="ex">まど<b>が</b> しまる / まど<b>を</b> しめる (đóng)</td></tr>
+    <tr><td class="p">つく / つける</td><td class="ex">でんき<b>が</b> つく / でんき<b>を</b> つける (bật)</td></tr>
+    <tr><td class="p">きえる / けす</td><td class="ex">でんき<b>が</b> きえる / でんき<b>を</b> けす (tắt)</td></tr>
+    <tr><td class="p">はじまる / はじめる</td><td class="ex">えいが<b>が</b> はじまる / しごと<b>を</b> はじめる (bắt đầu)</td></tr>
+    <tr><td class="p"><ruby>入<rt>はい</rt></ruby>る / <ruby>入<rt>い</rt></ruby>れる</td><td class="ex">へや<b>に</b> <ruby>入<rt>はい</rt></ruby>る / かばん<b>に</b> <ruby>本<rt>ほん</rt></ruby><b>を</b> <ruby>入<rt>い</rt></ruby>れる</td></tr>
+    <tr><td class="p"><ruby>出<rt>で</rt></ruby>る / <ruby>出<rt>だ</rt></ruby>す</td><td class="ex"><ruby>家<rt>いえ</rt></ruby><b>を</b> <ruby>出<rt>で</rt></ruby>る / てがみ<b>を</b> <ruby>出<rt>だ</rt></ruby>す (gửi thư)</td></tr>
+  </table></div>
+  <div class="good"><b>Ai cho ai:</b> <span class="jp">Aは Bに あげる</span> (A cho B) · <span class="jp">Bは Aに/から もらう</span> (B nhận từ A) · <span class="jp">Aが <ruby>私<rt>わたし</rt></ruby>に くれる</span> (A cho tôi). <span class="jp">Aは Bに かす</span> = <span class="jp">Bは Aに かりる</span>. <span class="jp">Aは Bに <ruby>教<rt>おし</rt></ruby>える</span> = <span class="jp">Bは Aに <ruby>習<rt>なら</rt></ruby>う</span>. Mondai 4 hay ra: đổi chỗ hai người.</div>
+
+  <h2 id="mau">4. Mẫu câu hay ra</h2>
+  <div class="box"><table>
+    <tr><td class="p">Vる まえに</td><td>Trước khi. Động từ luôn ở thể từ điển: <span class="ex"><ruby>食<rt>た</rt></ruby>べる まえに</span> <span class="y">2010</span>, <span class="ex">ねる <ruby>前<rt>まえ</rt></ruby>に</span> <span class="y">7/2024</span>. Danh từ: <span class="ex">しごと<b>の</b> まえに</span></td></tr>
+    <tr><td class="p">Vた あとで</td><td>Sau khi: <span class="ex">おわった あとで</span> <span class="y">2013</span>. Danh từ: <span class="ex">じゅぎょう<b>の</b> あとで</span></td></tr>
+    <tr><td class="p">Vて から</td><td>Làm xong… rồi mới: <span class="ex">そうじして から <ruby>出<rt>で</rt></ruby>ます</span> <span class="y">7/2024</span>. <span class="ex">しごとの まえに コーヒーを <ruby>飲<rt>の</rt></ruby>む = コーヒーを <ruby>飲<rt>の</rt></ruby>んでから しごとを する</span> <span class="y">N5-01</span></td></tr>
+    <tr><td class="p">Vます + ながら</td><td>Vừa… vừa: <span class="ex"><ruby>飲<rt>の</rt></ruby>み ながら</span> <span class="y">2018</span></td></tr>
+    <tr><td class="p">Vたり Vたり する</td><td>Lúc thì… lúc thì: <span class="ex"><ruby>聞<rt>き</rt></ruby>いたり、<ruby>読<rt>よ</rt></ruby>んだり して います</span> <span class="y">2013, 2021</span></td></tr>
+    <tr><td class="p">Vて います</td><td>Đang làm: <span class="ex">およいで います</span> <span class="y">2010</span>. Thói quen, nghề: <span class="ex">はたらいて います</span>. Trạng thái: <span class="ex"><ruby>住<rt>す</rt></ruby>んで います, <ruby>知<rt>し</rt></ruby>って います, めがねを かけて います</span></td></tr>
+    <tr><td class="p">Vます + に <ruby>行<rt>い</rt></ruby>く</td><td>Đi để làm gì: <span class="ex">コーヒーを <ruby>飲<rt>の</rt></ruby>みに <ruby>行<rt>い</rt></ruby>く, <ruby>見<rt>み</rt></ruby>に <ruby>行<rt>い</rt></ruby>く</span></td></tr>
+    <tr><td class="p">Vませんか</td><td>Mời: <span class="ex">キムさんも <ruby>来<rt>き</rt></ruby>ませんか</span> <span class="y">2018</span></td></tr>
+    <tr><td class="p">Vましょう</td><td>Rủ, cùng làm: <span class="ex">いっしょに <ruby>行<rt>い</rt></ruby>きましょう</span></td></tr>
+    <tr><td class="p">Vましょうか</td><td>Đề nghị giúp: <span class="ex"><ruby>持<rt>も</rt></ruby>ちましょうか</span> <span class="y">7/2024</span></td></tr>
+    <tr><td class="p">Vて ください</td><td>Hãy làm. <b>Vないで ください</b>: đừng làm (<span class="ex">のぼらないで ください</span>)</td></tr>
+    <tr><td class="p">Vても いいです</td><td>Làm cũng được. <b>Vては いけません</b>: không được làm</td></tr>
+    <tr><td class="p">Vたい / Nが ほしい</td><td>Muốn làm / muốn có: <span class="ex">カメラが ほしい</span></td></tr>
+    <tr><td class="p">〜とき</td><td><span class="ex">ひま<b>な</b> とき</span> <span class="y">2021</span>, <span class="ex"><ruby>小<rt>ちい</rt></ruby>さい とき</span>, <span class="ex"><ruby>子<rt>こ</rt></ruby>ども<b>の</b> とき</span>, <span class="ex">りょこうの とき</span></td></tr>
+    <tr><td class="p">N + <ruby>中<rt>ちゅう</rt></ruby></td><td>Đang: <span class="ex"><ruby>電話<rt>でんわ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>です</span> <span class="y">2013</span></td></tr>
+    <tr><td class="p">〜に なる</td><td>Trở nên: <span class="ex">さむ<b>く</b> なる</span> (Aい), <span class="ex">きれい<b>に</b> なる</span> (Aな, N)</td></tr>
+    <tr><td class="p">So sánh</td><td><span class="ex">AはBより〜</span> · <span class="ex">AとBと どちらが〜か → Aの ほうが〜</span> · <span class="ex">Nの <ruby>中<rt>なか</rt></ruby>で <ruby>何<rt>なに</rt></ruby>が いちばん〜</span></td></tr>
+    <tr><td class="p">まだ / もう</td><td><span class="ex">まだです / まだ <ruby>食<rt>た</rt></ruby>べて いません</span> (chưa) <span class="y">2013, 2018</span> · <span class="ex">もう かえりました</span> (đã… rồi) <span class="y">2021</span></td></tr>
+    <tr><td class="p">Phó từ + phủ định</td><td><span class="ex">あまり〜ない</span> (không… lắm) <span class="y">2010</span> · <span class="ex">ぜんぜん〜ない</span> (hoàn toàn không) <span class="y">12/2025</span> · <span class="ex"><ruby>何<rt>なに</rt></ruby>も〜ない</span> · <span class="ex">しか〜ない</span></td></tr>
+    <tr><td class="p">Phó từ khác</td><td><span class="ex">ときどき</span> thỉnh thoảng <span class="y">2013</span> · <span class="ex">よく</span> hay, thường · <span class="ex">また</span> lại <span class="y">2010, 2018</span> · <span class="ex">ちょっと</span> một chút <span class="y">12/2025</span> · <span class="ex">ずっと</span> hơn nhiều <span class="y">7/2024</span> · <span class="ex">もっと</span> hơn nữa · <span class="ex">ゆっくり</span> chậm · <span class="ex">まっすぐ</span> thẳng · <span class="ex">すぐ</span> ngay · <span class="ex">だんだん</span> dần dần · <span class="ex">たぶん</span> có lẽ</td></tr>
+    <tr><td class="p">Số lượng</td><td>Số lượng đứng sau trợ từ: <span class="ex">りんごを <ruby>二<rt>ふた</rt></ruby>つ ください</span>. Tổng: <span class="ex">6こ<b>で</b> 300<ruby>円<rt>えん</rt></ruby></span>. Thời gian, tiền: <span class="ex">〜 かかります</span></td></tr>
+    <tr><td class="p">Nói ngắn gọn</td><td><span class="ex"><ruby>東京駅<rt>とうきょうえき</rt></ruby>まで おねがいします</span> (taxi) <span class="y">2021</span> · <span class="ex">ひろこさんを おねがいします</span> (điện thoại) <span class="y">2010</span> · <span class="ex">ケーキを <ruby>二<rt>ふた</rt></ruby>つ ください</span> (mua hàng) <span class="y">2018</span></td></tr>
+  </table></div>
+
+  <h2 id="hoi">5. Từ để hỏi và こそあど</h2>
+  <div class="box"><table>
+    <tr><td class="p">いくら</td><td>bao nhiêu tiền <span class="y">7/2024</span></td></tr>
+    <tr><td class="p">いくつ</td><td>mấy cái; mấy tuổi (trẻ em → 9さい) <span class="y">12/2025</span></td></tr>
+    <tr><td class="p">いかが / どう</td><td>thế nào: <span class="ex">いかがでしたか</span> <span class="y">2018</span>, <span class="ex">〜は どうですか</span> (gợi ý)</td></tr>
+    <tr><td class="p"><ruby>何<rt>なに</rt></ruby>で</td><td>bằng gì (phương tiện) <span class="y">2013</span></td></tr>
+    <tr><td class="p">どうして</td><td>tại sao → trả lời 〜から</td></tr>
+    <tr><td class="p">どれ / どの + N</td><td>cái nào (3 thứ trở lên) <span class="y">2013</span>. どの phải có danh từ sau</td></tr>
+    <tr><td class="p">どちら</td><td>cái nào (2 thứ); ở đâu (lịch sự)</td></tr>
+    <tr><td class="p">どんな + N</td><td>N như thế nào</td></tr>
+    <tr><td class="p">どのくらい</td><td>bao lâu, bao xa</td></tr>
+    <tr><td class="p">だれ / どなた</td><td>ai / vị nào</td></tr>
+    <tr><td class="p">これ・それ・あれ</td><td>Đứng một mình. <b>この・その・あの + N</b>. <b>ここ・そこ・あそこ</b> = chỗ. Đồ người nghe đang cầm → <b>それ/その</b> <span class="y">2013</span>; chỗ gần người nghe → <b>そこ</b> <span class="y">2018</span></td></tr>
+  </table></div>
+
+  <h2 id="tinhtu">6. Chia tính từ</h2>
+  <div class="box"><table>
+    <tr><td class="p">Aい</td><td class="ex">たかい → たか<b>くない</b> · たか<b>かった</b> · たか<b>くなかった</b> · たか<b>くて</b> · たか<b>く</b> なる · たかい + N<br>いい → <b>よくない · よかった</b></td></tr>
+    <tr><td class="p">Aな</td><td class="ex">しずか → しずか<b>じゃない</b> · しずか<b>だった</b> · しずか<b>じゃなかった</b> · しずか<b>で</b> · しずか<b>に</b> なる · しずか<b>な</b> + N</td></tr>
+    <tr><td class="p">Bẫy</td><td><span class="ex">きれい, ゆうめい, きらい</span> là tính từ な (không phải い). <span class="ex">おもしろく なかったです</span> <span class="y">12/2025</span> · <span class="ex"><ruby>好<rt>す</rt></ruby>きじゃありませんでした</span> <span class="y">2018</span></td></tr>
+  </table></div>
+
+  <h2 id="meo">7. Mẹo từng phần</h2>
+  <div class="box"><h3>Từ vựng</h3><ul>
+    <li><b>Mondai 1 (đọc kanji):</b> soi trường âm (<span class="jp">らいしゅう, じゅうにん</span>), âm đục (<span class="jp">さんぽ, はんぶん</span>), っ (<span class="jp">がっこう</span>), số đặc biệt (<span class="jp"><ruby>四時<rt>よじ</rt></ruby> <ruby>九時<rt>くじ</rt></ruby> <ruby>四日<rt>よっか</rt></ruby> <ruby>五<rt>いつ</rt></ruby>つ <ruby>六本<rt>ろっぽん</rt></ruby></span>).</li>
+    <li><b>Mondai 2 (viết kanji):</b> cẩn thận chữ giống nhau (<span class="jp">午/牛, 学/字, 白/自, 休/体</span>) và đáp án có nghĩa hợp câu nhưng sai chữ (<span class="jp">西/東/南/北</span>).</li>
+    <li><b>Mondai 3 (điền từ):</b> tìm từ đi kèm: <span class="jp">あめが ふる, かぜが ふく, めがねを かける, くつを はく, シャワーを あびる, しゃしんを とる</span>. Đơn vị đếm: <span class="jp">ほん</span> vật dài, <span class="jp">まい</span> vật mỏng, <span class="jp">さつ</span> sách, <span class="jp">だい</span> máy/xe, <span class="jp">はい</span> cốc, <span class="jp">ひき</span> con vật, <span class="jp">かい</span> tầng, <span class="jp">さい</span> tuổi.</li>
+    <li><b>Mondai 4 (đồng nghĩa):</b> trái nghĩa + ない (<span class="jp">くらい = あかるくない, かるい = おもくない</span>), đổi người (<span class="jp">かす/かりる, おしえる/ならう</span>), nơi = việc làm ở đó (<span class="jp">としょかん = <ruby>本<rt>ほん</rt></ruby>を かりる ところ, ゆうびんきょく = きってを うって いる ところ</span>), <span class="jp">まいばん = まいにち よる, けさ = きょうの あさ, おととし = 2<ruby>年前<rt>ねんまえ</rt></ruby></span>.</li>
+  </ul></div>
+  <div class="box"><h3>Ngữ pháp</h3><ul>
+    <li><b>Mondai 1:</b> đọc hết câu trước khi chọn. Tìm chìa khoá: động từ cuối câu (quyết định trợ từ), phủ định hay khẳng định, quá khứ hay tương lai, có từ để hỏi không.</li>
+    <li><b>Mondai 2 (★):</b> ghép trợ từ vào danh từ trước nó; sau động từ thể thường (ある, <ruby>作<rt>つく</rt></ruby>った) là danh từ; xem chữ ngay sau ô 4 để biết mảnh cuối. Viết đủ 4 số rồi mới chọn ★.</li>
+    <li><b>Mondai 3 (đoạn văn):</b> đọc câu trước và sau chỗ trống. Từ nối: <span class="jp">それで / だから</span> (vì vậy), <span class="jp">でも / しかし</span> (nhưng), <span class="jp">そして / それに</span> (và, thêm nữa), <span class="jp">それから</span> (sau đó).</li>
+  </ul></div>
+  <div class="box"><h3>Đọc hiểu</h3><ul>
+    <li>Đọc câu hỏi trước, gạch từ khoá (ai, khi nào, ở đâu, bao nhiêu tiền), rồi mới đọc bài.</li>
+    <li>Xác định đúng ai làm hành động trong từng câu.</li>
+    <li>Bài tìm thông tin (bảng, thông báo): chỉ đọc dòng chứa từ khoá; chú ý giờ, giá, điều kiện.</li>
+    <li>Loại trừ từng đáp án sai rồi kiểm tra lại.</li>
+  </ul></div>
+  <div class="box"><h3>Nghe hiểu</h3><ul>
+    <li><b>Mondai 1:</b> hỏi việc sẽ làm <b>tiếp theo</b>. Việc đã làm (quá khứ) không phải đáp án. Nghe từ thứ tự: <span class="jp">まず, はじめに, それから, 〜てから, 〜<ruby>前<rt>まえ</rt></ruby>に, <ruby>先<rt>さき</rt></ruby>に</span>.</li>
+    <li><b>Mondai 2:</b> nhìn tranh, đoán từ trước khi nghe. Nghe đến cuối vì nhân vật hay đổi ý ("quay xe").</li>
+    <li><b>Mondai 3:</b> xem tranh, đoán tình huống (chào, nhờ, xin phép, mời).</li>
+    <li><b>Mondai 4:</b> đáp án sai thì đánh x ngay. Để ý đuôi câu: đã xảy ra hay chưa, はい hay いいえ.</li>
+    <li>Chọn xong trước khi câu sau bắt đầu. Không biết thì đoán, không bỏ trống.</li>
+  </ul></div>
+
+  <h2 id="nghe">8. Câu chào hay ra (Mondai 3, 4 phần nghe)</h2>
+  <div class="box"><table>
+    <tr><td class="p">いってきます</td><td>→ <span class="ex">いってらっしゃい</span></td></tr>
+    <tr><td class="p">ただいま</td><td>→ <span class="ex">おかえりなさい</span></td></tr>
+    <tr><td class="p">いただきます</td><td>trước khi ăn; ăn xong: <span class="ex">ごちそうさまでした</span></td></tr>
+    <tr><td class="p">ありがとう</td><td>→ <span class="ex">どういたしまして</span></td></tr>
+    <tr><td class="p">しつれいします</td><td>khi vào/ra phòng, cúp điện thoại</td></tr>
+    <tr><td class="p">おさきに</td><td>tôi về trước nhé → <span class="ex">おつかれさまでした</span></td></tr>
+    <tr><td class="p">どうぞ</td><td>xin mời (đưa đồ, mời vào) → <span class="ex">どうも / ありがとうございます</span></td></tr>
+    <tr><td class="p">すみません</td><td>xin lỗi; gọi người (nhân viên quán)</td></tr>
+    <tr><td class="p">おげんきで</td><td>giữ sức khoẻ nhé (chia tay)</td></tr>
+    <tr><td class="p">おかげさまで</td><td>nhờ trời, tôi khoẻ (trả lời おげんきですか)</td></tr>
+    <tr><td class="p">〜を ください</td><td>mua hàng; <span class="ex">〜を おねがいします</span>: nhờ, gọi món</td></tr>
+    <tr><td class="p">〜ても いいですか</td><td>xin phép → <span class="ex">ええ、どうぞ</span></td></tr>
+  </table></div>
+
+  <div class="good" style="margin-top:20px"><b>Sáng mai:</b> đọc mục 1 và 2 trước, còn thời gian thì đọc tiếp mục 3, 4. Mang thẻ dự thi, bút chì, tẩy, đồng hồ. Ăn sáng no. Làm bài: không bỏ trống câu nào. Chúc bạn thi tốt!</div>
+  <p><a href="#top" onclick="window.scrollTo(0,0);return false">↑ Lên đầu trang</a></p>
+</div>
+</body>
+</html>
